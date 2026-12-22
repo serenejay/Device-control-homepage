@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device Control — Grok over any Android app</title>
+<meta name="description" content="Device Control brings Grok over any Android app in one swipe: a Quick Settings tile opens a translucent, multi-turn Grok chat overlay with silent on-demand screen context.">
+<meta property="og:title" content="Device Control — Grok over any Android app">
+<meta property="og:description" content="One swipe. Ask Grok about anything on your screen, right where you are.">
+<meta property="og:image" content="https://serenejay.github.io/Device-control-homepage/assets/hero-overlay.png">
+<link rel="icon" href="assets/hero-overlay.png">
+<style>
+:root{--bg:#0B1120;--card:#141E33;--border:rgba(255,255,255,.12);--text:#F1F5F9;--muted:#94A3B8;--green:#22C55E;--accent:#38BDF8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,Inter,"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(800px 500px at 15% -5%,rgba(56,189,248,.16),transparent 70%),radial-gradient(700px 500px at 95% 10%,rgba(34,197,94,.08),transparent 70%)}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px;position:relative}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;color:var(--text);text-decoration:none}
+.brand .dot{width:34px;height:34px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.brand svg{width:34px;height:34px}
+.navlinks{display:flex;gap:22px;font-size:15px}
+.navlinks a{color:var(--muted);text-decoration:none}
+.navlinks a:hover{color:var(--text)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 0 72px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#BAE6FD;font-size:13px;font-weight:600;letter-spacing:.02em}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.05;margin:18px 0 16px;letter-spacing:-.02em}
+.tag{font-size:clamp(18px,2.2vw,22px);color:#CBD5E1;max-width:560px;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .15s,box-shadow .15s}
+.btn.primary{background:linear-gradient(135deg,#38BDF8,#0EA5E9);color:#06283D;box-shadow:0 10px 30px rgba(14,165,233,.35)}
+.btn.ghost{border:1px solid var(--border);color:var(--text);background:rgba(255,255,255,.04)}
+.btn:hover{transform:translateY(-1px)}
+.meta{margin-top:18px;color:var(--muted);font-size:14px}
+.heroimg img,.shot img{width:100%;height:auto;display:block;border-radius:24px}
+.heroimg img{max-width:440px;margin:0 auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
+section{padding:64px 0}
+h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 10px;letter-spacing:-.015em}
+.lead{color:var(--muted);font-size:18px;margin:0 0 36px;max-width:720px}
+.glass{background:linear-gradient(180deg,rgba(20,30,51,.85),rgba(15,23,42,.75));border:1px solid var(--border);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{padding:26px}
+.num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.5);color:#BAE6FD;margin-bottom:16px}
+.step h3,.feat h3{margin:0 0 8px;font-size:19px}
+.step p,.feat p{margin:0;color:var(--muted);font-size:15.5px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{padding:26px}
+.feat .ic{font-size:26px;margin-bottom:12px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.shot{margin:0}
+.shot figcaption{color:var(--muted);font-size:15px;text-align:center;margin-top:14px}
+.shot figcaption b{color:var(--text);display:block;font-size:16px}
+.dl{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;padding:36px;align-items:center}
+.specs{list-style:none;padding:0;margin:18px 0 0}
+.specs li{display:flex;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07);font-size:15px;color:#CBD5E1}
+.specs li span:first-child{color:var(--muted);min-width:130px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;word-break:break-all;color:#E0F2FE}
+.note{margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3);color:#D1FAE5;font-size:14.5px}
+.privacy{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0 44px;color:var(--muted);font-size:14px;text-align:center}
+footer p{margin:6px 0}
+@media (max-width:880px){.hero,.dl{grid-template-columns:1fr}.hero{padding-top:24px}.steps,.features,.gallery{grid-template-columns:1fr}.privacy{grid-template-columns:1fr}.navlinks{display:none}.gallery .shot img{max-width:420px;margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+ <a class="brand" href="#"><span class="dot"><svg viewBox="0 0 24 24"><path fill="#0B1120" fill-rule="evenodd" d="M12,2.2 A9.8,9.8 0 1,0 12.01,2.2 Z M9.75,8.1 L10.05,8.1 A1.25,1.25 0 0,1 11.3,9.35 L11.3,12.45 A1.25,1.25 0 0,1 10.05,13.7 L9.75,13.7 A1.25,1.25 0 0,1 8.5,12.45 L8.5,9.35 A1.25,1.25 0 0,1 9.75,8.1 Z M13.95,8.1 L14.25,8.1 A1.25,1.25 0 0,1 15.5,9.35 L15.5,12.45 A1.25,1.25 0 0,1 14.25,13.7 L13.95,13.7 A1.25,1.25 0 0,1 12.7,12.45 L12.7,9.35 A1.25,1.25 0 0,1 13.95,8.1 Z"/></svg></span>Device Control</a>
+ <div class="navlinks"><a href="#how">How it works</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#download">Test APK</a></div>
+</nav>
+
+<header class="hero">
+ <div>
+  <span class="eyebrow">Native Android · v0.8.0 preview</span>
+  <h1>Device Control</h1>
+  <p class="tag">Bring Grok over any Android app in one swipe — with zero screen clutter. Ask about anything on your screen and keep the conversation going, right where you are.</p>
+  <div class="cta">
+   <a class="btn primary" href="https://github.com/serenejay/Device-control-homepage/releases/download/v0.8.0-preview/device-control-v0.8.0-preview.apk">⬇ Download Test APK (v0.8.0)</a>
+   <a class="btn ghost" href="#how">See how it works</a>
+  </div>
+  <div class="meta">~88 KB · Android 8.0+ (Android 11+ recommended) · Proprietary software</div>
+ </div>
+ <div class="heroimg"><img src="assets/hero-overlay.png" alt="The translucent Grok chat overlay floating over a social media post, showing a multi-turn conversation" width="1080" height="1920"></div>
+</header>
+
+<section id="how">
+ <h2>How it works</h2>
+ <p class="lead">Three simple steps, without leaving the app you're using.</p>
+ <div class="steps">
+  <div class="step glass"><div class="num">1</div><h3>Swipe down &amp; tap Grok</h3><p>Open the Android Quick Settings panel and tap the <b>Grok</b> tile while using any app. The shade closes and the translucent chat card opens right over your current screen.</p></div>
+  <div class="step glass"><div class="num">2</div><h3>Ask anything</h3><p>Type a question and press Send — or just press Send to ask “What is on my screen?”. Device Control quietly captures on-demand screen context: no recording icon, no “share screen” pop-ups and no app switching.</p></div>
+  <div class="step glass"><div class="num">3</div><h3>Keep chatting</h3><p>Your question appears as <b>You:</b>, followed by <b>Grok: Thinking…</b>, then the answer. Follow-up questions continue the same scrollable, multi-turn conversation in the glass overlay.</p></div>
+ </div>
+</section>
+
+<section id="features">
+ <h2>Feature highlights</h2>
+ <p class="lead">Designed to feel instant, lightweight and out of the way.</p>
+ <div class="features">
+  <div class="feat glass"><div class="ic">🪶</div><h3>~88 KB native Android app</h3><p>A tiny, fully native build with zero bloat and no heavy frameworks — it installs in seconds.</p></div>
+  <div class="feat glass"><div class="ic">⬇️</div><h3>Zero-clutter Quick Settings tile</h3><p>Launch Grok from the swipe-down panel. When you close the card, nothing is left floating on screen. Prefer a floating bot bubble? It's available as an optional switch.</p></div>
+  <div class="feat glass"><div class="ic">🤫</div><h3>Silent on-demand screen awareness</h3><p>Screen context is captured only when you ask, and only for that moment. It never watches your screen in the background.</p></div>
+  <div class="feat glass"><div class="ic">🔐</div><h3>End-to-end encrypted bridge</h3><p>Screen context and questions travel over an end-to-end encrypted bridge secured by your device's private pairing, and replies return straight to the overlay.</p></div>
+  <div class="feat glass"><div class="ic">💬</div><h3>Multi-turn conversational overlay</h3><p>A translucent, scrollable glass chat that remembers recent context, with proactive visual understanding and live web research when a question needs more than what's on screen.</p></div>
+  <div class="feat glass"><div class="ic">✅</div><h3>Guided setup &amp; remote controls</h3><p>A clean dark home screen walks you through a 5-step setup, lighting up a green ✓ as each stage is completed. Remote device controls, such as toggling silent mode, are built in.</p></div>
+ </div>
+</section>
+
+<section id="gallery">
+ <h2>Gallery</h2>
+ <p class="lead">Illustrative mockups of the v0.8.0 experience.</p>
+ <div class="gallery">
+  <figure class="shot"><img src="assets/hero-overlay.png" alt="Translucent multi-turn Grok chat overlay over an app" loading="lazy" width="1080" height="1920"><figcaption><b>Translucent Grok chat</b>Multi-turn conversation over any app, with the screen behind kept sharp.</figcaption></figure>
+  <figure class="shot"><img src="assets/quick-settings-tile.png" alt="Android Quick Settings panel with the Grok tile highlighted" loading="lazy" width="1080" height="1920"><figcaption><b>Quick Settings tile</b>One swipe and one tap to open Grok — no floating bubble needed.</figcaption></figure>
+  <figure class="shot"><img src="assets/setup-checklist.png" alt="Device Control main screen with the 5-step green checkmark setup checklist" loading="lazy" width="1080" height="1920"><figcaption><b>Guided setup</b>Green ✓ checkmarks show each completed setup step.</figcaption></figure>
+ </div>
+</section>
+
+<section id="download">
+ <h2>Test APK preview</h2>
+ <p class="lead">Try the full v0.8.0 interface on your own phone.</p>
+ <div class="dl glass">
+  <div>
+   <a class="btn primary" href="https://github.com/serenejay/Device-control-homepage/releases/download/v0.8.0-preview/device-control-v0.8.0-preview.apk">⬇ Download device-control-v0.8.0-preview.apk</a>
+   <ul class="specs">
+    <li><span>Version</span><span>v0.8.0 (preview build)</span></li>
+    <li><span>Size</span><span>90,565 bytes (~88 KB)</span></li>
+    <li><span>SHA-256</span><code>d9ceb7de77e87ffc4c1e5e6cc0fa168d5a2710e6790417818427a449cd7ff3ad</code></li>
+    <li><span>Requires</span><span>Android 8.0 or newer · Android 11+ recommended for silent on-demand screen context</span></li>
+    <li><span>Release</span><span><a href="https://github.com/serenejay/Device-control-homepage/releases/tag/v0.8.0-preview">v0.8.0-preview on GitHub</a></span></li>
+   </ul>
+  </div>
+  <div class="note"><b>About this preview:</b> the public preview APK lets you explore the full v0.8.0 interface — the dark main screen, the 5-step green-checkmark setup checklist, the Quick Settings tile, the optional floating bubble and the translucent scrollable chat overlay. Live AI responses require pairing with a personal backend, so the preview will not return Grok answers on its own. Provided for evaluation and testing only.</div>
+ </div>
+</section>
+
+<section id="license">
+ <h2>Proprietary software</h2>
+ <div class="privacy">
+  <div class="feat glass"><h3>All rights reserved</h3><p>Device Control, including its design, source code and binaries, is proprietary software. © 2026 Elliott Whiteside (Serenejay). All Rights Reserved.</p></div>
+  <div class="feat glass"><h3>Evaluation preview</h3><p>The preview APK is shared solely for evaluation and testing. No licence is granted to copy, modify, redistribute, decompile or create derivative works. See <a href="https://github.com/serenejay/Device-control-homepage/blob/main/COPYRIGHT.md">COPYRIGHT.md</a>.</p></div>
+ </div>
+</section>
+</div>
+
+<footer>
+ <div class="wrap">
+  <p>© 2026 Elliott Whiteside (Serenejay). All Rights Reserved.</p>
+  <p>Device Control is proprietary software. The preview APK is provided for evaluation and testing only.</p>
+ </div>
+</footer>
+</body>
+</html>
