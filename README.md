@@ -3,7 +3,7 @@
 **Bring Grok over any Android app in one swipe — with zero screen clutter.**
 
 🌐 **Live showcase:** https://serenejay.github.io/Device-control-homepage/
-📦 **Test APK (v0.8.0 preview):** [device-control-v0.8.0-preview.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v0.8.0-preview/device-control-v0.8.0-preview.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v0.8.0-preview)
+📦 **Test APK (v0.8.1 preview):** [device-control-v0.8.1-preview.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v0.8.1-preview/device-control-v0.8.1-preview.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v0.8.1-preview)
 
 Device Control is a tiny native Android app (~88 KB) that puts a translucent Grok chat right on top of whatever you're doing. Swipe down, tap the **Grok** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
 
@@ -13,7 +13,7 @@ Device Control is a tiny native Android app (~88 KB) that puts a translucent Gro
   <img src="assets/setup-checklist.png" alt="Device Control setup checklist with green checkmarks" width="260">
 </p>
 
-*Illustrative mockups of the v0.8.0 experience.*
+*Illustrative mockups of the v0.8.1 experience.*
 
 ## How it works
 
@@ -34,13 +34,13 @@ Device Control is a tiny native Android app (~88 KB) that puts a translucent Gro
 
 | | |
 |---|---|
-| **File** | [device-control-v0.8.0-preview.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v0.8.0-preview/device-control-v0.8.0-preview.apk) |
-| **Version** | v0.8.0 (preview build) |
-| **Size** | 90,565 bytes (~88 KB) |
-| **SHA-256** | `d9ceb7de77e87ffc4c1e5e6cc0fa168d5a2710e6790417818427a449cd7ff3ad` |
+| **File** | [device-control-v0.8.1-preview.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v0.8.1-preview/device-control-v0.8.1-preview.apk) |
+| **Version** | v0.8.1 (preview build) |
+| **Size** | 90,568 bytes (~88 KB) |
+| **SHA-256** | `a203a970a6d5ef1615d3c39de1a12af14d0a899c7403cd77977711bf193c89cb` |
 | **Requires** | Android 8.0+ · Android 11+ recommended for silent on-demand screen context |
 
-The public preview APK lets you explore the full v0.8.0 interface — the dark main screen, the 5-step green-checkmark setup checklist, the Quick Settings tile, the optional floating bubble and the translucent scrollable chat overlay. Live AI responses require pairing with a personal backend, so the preview will not return Grok answers on its own.
+The public preview APK lets you explore the full v0.8.1 interface — the dark main screen, the 5-step green-checkmark setup checklist, the Quick Settings tile, the optional floating bubble and the translucent scrollable chat overlay. Live AI responses require pairing with a personal backend, so the preview will not return Grok answers on its own.
 
 ## Copyright
 

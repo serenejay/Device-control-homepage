@@ -6,7 +6,7 @@ Device Control, including its name, design, user interface, source code, binarie
 
 ## Preview binary
 
-The `device-control-v0.8.0-preview.apk` binary published with this repository is provided **for evaluation and testing only**.
+The `device-control-v0.8.1-preview.apk` binary published with this repository is provided **for evaluation and testing only**.
 
 ## No licence granted
 
