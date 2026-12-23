@@ -11,12 +11,13 @@
 Android Widget is a tiny native Android app (~177 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Android Widget** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
 
 <p align="center">
-  <img src="assets/hero-overlay.png" alt="Translucent multi-turn assistant chat overlay over an app" width="260">
-  <img src="assets/quick-settings-tile.png" alt="Android Quick Settings panel with the Android Widget tile" width="260">
-  <img src="assets/setup-checklist.png" alt="Android Widget setup checklist with green checkmarks" width="260">
+  <img src="assets/hero-overlay.png" alt="Translucent multi-turn assistant chat overlay over an app" width="210">
+  <img src="assets/quick-settings-tile.png" alt="Android Quick Settings panel with the Android Widget tile" width="210">
+  <img src="assets/setup-checklist.png" alt="Android Widget setup checklist with green checkmarks" width="210">
+  <img src="assets/geofences-editor.png" alt="Android Widget Geofences map editor with circular radius and enter/leave actions" width="210">
 </p>
 
-*Illustrative mockups of the v0.8.1 experience.*
+*Illustrative mockups of the v1.1.0 experience.*
 
 ## How it works
 

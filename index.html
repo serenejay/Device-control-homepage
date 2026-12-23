@@ -49,7 +49,7 @@ h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 10px;letter-spacing:-.015em}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .feat{padding:26px}
 .feat .ic{font-size:26px;margin-bottom:12px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .shot{margin:0}
 .shot figcaption{color:var(--muted);font-size:15px;text-align:center;margin-top:14px}
 .shot figcaption b{color:var(--text);display:block;font-size:16px}
@@ -62,6 +62,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;word
 .privacy{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0 44px;color:var(--muted);font-size:14px;text-align:center}
 footer p{margin:6px 0}
+@media (max-width:1080px) and (min-width:881px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery .shot img{max-width:380px;margin:0 auto}}
 @media (max-width:880px){.hero,.dl{grid-template-columns:1fr}.hero{padding-top:24px}.steps,.features,.gallery{grid-template-columns:1fr}.privacy{grid-template-columns:1fr}.navlinks{display:none}.gallery .shot img{max-width:420px;margin:0 auto}}
 </style>
 </head>
@@ -114,11 +115,12 @@ footer p{margin:6px 0}
 
 <section id="gallery">
  <h2>Gallery</h2>
- <p class="lead">Illustrative mockups of the v0.8.1 experience.</p>
+ <p class="lead">Illustrative mockups of the v1.1.0 experience.</p>
  <div class="gallery">
   <figure class="shot"><img src="assets/hero-overlay.png" alt="Translucent multi-turn assistant chat overlay over an app" loading="lazy" width="1080" height="1920"><figcaption><b>Translucent assistant chat</b>Multi-turn conversation over any app, with the screen behind kept sharp.</figcaption></figure>
   <figure class="shot"><img src="assets/quick-settings-tile.png" alt="Android Quick Settings panel with the Android Widget tile highlighted" loading="lazy" width="1080" height="1920"><figcaption><b>Quick Settings tile</b>One swipe and one tap to open the chat — no floating bubble needed.</figcaption></figure>
   <figure class="shot"><img src="assets/setup-checklist.png" alt="Android Widget main screen with the 5-step green checkmark setup checklist" loading="lazy" width="1080" height="1920"><figcaption><b>Guided setup</b>Green ✓ checkmarks show each completed setup step.</figcaption></figure>
+  <figure class="shot"><img src="assets/geofences-editor.png" alt="Android Widget Geofences map editor at Hyde Park, London, with a glowing cyan circular radius, radius slider and On Enter / On Leave actions" loading="lazy" width="1080" height="1920"><figcaption><b>Geofences map editor</b>Drop a pin, slide the circular radius, and automate On Enter / On Leave actions.</figcaption></figure>
  </div>
 </section>
 
