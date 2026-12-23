@@ -7,6 +7,10 @@ Android Widget app:
   device_silent_mode   - switch the ringer between silent and normal (never DND)
   device_send_reply    - show a short text reply in the phone's chat overlay
   device_fetch_screen  - download + decrypt a Snap & Ask screenshot and question
+  device_geofence_list   - list the phone's geofences (location macros)
+  device_geofence_set    - create or update a named geofence on the phone
+  device_geofence_delete - delete a geofence by name or id
+  device_geofence_toggle - enable or disable a geofence by name or id
 
 Wire protocol (same as the Android app):
   * Pairing code  dc1:<topic>:<secret>  read from $DEVICE_CONTROL_PAIRING.
@@ -40,7 +44,7 @@ import urllib.request
 import uuid
 
 SERVER_NAME = "device-control"
-SERVER_VERSION = "1.0.0"
+SERVER_VERSION = "1.1.0"
 SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
 MQTT_HOST = "broker.emqx.io"
 MQTT_PORT = 8883
@@ -262,11 +266,16 @@ def send_command(cmd, payload_text=None, wait=12.0):
                 continue
             if not isinstance(a, dict) or a.get("id") != i:
                 continue
-            exp = hmac_hex(secret, ack_canonical(a.get("v"), a.get("id"), a.get("ts"), bool(a.get("ok")),
-                                                 a.get("state", ""), a.get("error", "")))
+            data = str(a.get("data", "") or "")
+            canon = ack_canonical(a.get("v"), a.get("id"), a.get("ts"), bool(a.get("ok")),
+                                  a.get("state", ""), a.get("error", ""))
+            if data:  # v1.1.0: geofence replies carry encrypted data, signed as "...:error:data"
+                canon = canon + ":" + data
+            exp = hmac_hex(secret, canon)
             if not hmac.compare_digest(exp, str(a.get("sig", "")).lower()):
                 raise ToolError("The phone's reply had an invalid signature and was ignored.")
-            return {"ok": bool(a.get("ok")), "state": str(a.get("state", "")), "error": str(a.get("error", ""))}
+            return {"ok": bool(a.get("ok")), "state": str(a.get("state", "")), "error": str(a.get("error", "")),
+                    "data": data, "_secret": secret}
         raise ToolError("No reply from the phone within %d seconds. Make sure the phone is online and "
                         "the Android Widget bridge/listener is running (open the app and check its "
                         "setup checklist)." % int(wait))
@@ -451,6 +460,126 @@ def tool_device_fetch_screen(args):
     }, dec
 
 
+# ---------------------------------------------------------------- geofences (v1.1.0)
+GEOFENCE_ACTIONS = {
+    "": "none", "none": "none", "do_nothing": "none", "nothing": "none",
+    "silent_on": "silent_on", "silent": "silent_on",
+    "silent_off": "silent_off", "normal": "silent_off",
+    "volume": "volume", "set_volume": "volume",
+    "notify": "notify", "notification": "notify", "show_notification": "notify",
+    "grok": "grok", "send_to_grok": "grok", "webhook": "grok",
+}
+GEOFENCE_ERRORS = {
+    "geofence_not_found": "No geofence with that name or id exists on the phone.",
+    "name_required": "A geofence name is required.",
+    "lat_lon_required": "A new geofence needs lat and lon. Geocode the place/address first and pass the coordinates.",
+    "bad_lat": "lat must be between -90 and 90.",
+    "bad_lon": "lon must be between -180 and 180.",
+    "bad_action": "Unknown action. Use none, silent_on, silent_off, volume, notify or grok.",
+    "decrypt_failed": "The phone could not decrypt the request. Check the pairing code.",
+    "unknown_cmd": "The phone does not support geofences yet. Install Android Widget v1.1.0 or newer.",
+}
+
+
+def _geo_action(args, key):
+    if key not in args or args.get(key) is None:
+        return None
+    v = str(args.get(key)).strip().lower().replace("-", "_").replace(" ", "_")
+    if v not in GEOFENCE_ACTIONS:
+        raise ToolError("'%s' must be one of: none, silent_on, silent_off, volume, notify or grok." % key)
+    return GEOFENCE_ACTIONS[v]
+
+
+def _geo_number(args, key, lo, hi):
+    if key not in args or args.get(key) is None or args.get(key) == "":
+        return None
+    try:
+        v = float(args.get(key))
+    except (TypeError, ValueError):
+        raise ToolError("'%s' must be a number." % key)
+    if not (lo <= v <= hi):
+        raise ToolError("'%s' must be between %g and %g." % (key, lo, hi))
+    return v
+
+
+def _geo_target(args):
+    name = args.get("name")
+    gid = args.get("id")
+    out = {}
+    if isinstance(gid, str) and gid.strip():
+        out["id"] = gid.strip()
+    if isinstance(name, str) and name.strip():
+        out["name"] = name.strip()
+    if not out:
+        raise ToolError("Give the geofence 'name' (or 'id').")
+    return out
+
+
+def _geo_send(cmd, payload_obj=None):
+    ack = send_command(cmd, None if payload_obj is None else json.dumps(payload_obj))
+    res = {"command": cmd, "ok": ack["ok"]}
+    if ack["error"]:
+        res["error"] = GEOFENCE_ERRORS.get(ack["error"], ack["error"])
+    if ack.get("data"):
+        try:
+            res.update(json.loads(decrypt_aes_gcm(ack["_secret"], base64.b64decode(ack["data"])).decode("utf-8")))
+        except ToolError:
+            raise
+        except Exception:
+            raise ToolError("The phone's geofence reply could not be read.")
+    return res
+
+
+def tool_device_geofence_list(args):
+    return _geo_send("geofence_list")
+
+
+def tool_device_geofence_set(args):
+    payload = {}
+    for k in ("name", "id"):
+        v = args.get(k)
+        if isinstance(v, str) and v.strip():
+            payload[k] = v.strip()[:60]
+    if "name" not in payload and "id" not in payload:
+        raise ToolError("'name' is required (e.g. \"Home\").")
+    lat = _geo_number(args, "lat", -90, 90)
+    lon = _geo_number(args, "lon", -180, 180)
+    if (lat is None) != (lon is None):
+        raise ToolError("Pass both 'lat' and 'lon', or neither when updating an existing geofence.")
+    if lat is not None:
+        payload["lat"], payload["lon"] = lat, lon
+    radius = _geo_number(args, "radius_meters", 1, 100000)
+    if radius is not None:
+        payload["radius"] = int(round(max(100, min(2000, radius))))
+    for k in ("enter_action", "leave_action"):
+        a = _geo_action(args, k)
+        if a is not None:
+            payload[k] = a
+    for k in ("enter_value", "leave_value"):
+        if k in args and args.get(k) is not None:
+            payload[k] = str(args.get(k))[:500]
+    if "enabled" in args and args.get("enabled") is not None:
+        payload["enabled"] = _bool_arg(args, "enabled")
+    res = _geo_send("geofence_upsert", payload)
+    res["hint"] = "The user can review or adjust this geofence on the map in Android Widget > Geofences."
+    return res
+
+
+def tool_device_geofence_delete(args):
+    return _geo_send("geofence_delete", _geo_target(args))
+
+
+def tool_device_geofence_toggle(args):
+    payload = _geo_target(args)
+    if "enabled" in args and args.get("enabled") is not None:
+        payload["enabled"] = _bool_arg(args, "enabled")
+    return _geo_send("geofence_toggle", payload)
+
+
+_GEO_ACTION_SCHEMA = {"type": "string", "enum": ["none", "silent_on", "silent_off", "volume", "notify", "grok"]}
+_GEO_ACTION_DESC = ("none, silent_on (ringer silent, never DND), silent_off (ringer normal), volume (value = percent 0-100), "
+                    "notify (value = notification text), grok (value = message/instruction sent to the user's webhook routine)")
+
 TOOLS = [
     {
         "name": "device_status",
@@ -506,8 +635,61 @@ TOOLS = [
         "annotations": {"title": "Fetch Snap & Ask screenshot", "readOnlyHint": False, "destructiveHint": False,
                         "openWorldHint": True},
     },
+
+    {
+        "name": "device_geofence_list",
+        "description": "List the geofences (location macros) saved on the paired Android phone: name, id, coordinates, "
+                       "radius, enabled, On Enter / On Leave actions, and whether location permission is granted.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "annotations": {"title": "List geofences", "readOnlyHint": True, "openWorldHint": True},
+    },
+    {
+        "name": "device_geofence_set",
+        "description": "Create or update a named geofence on the paired phone (matched by id or case-insensitive name). "
+                       "If the user names a place or address, geocode it first (PlacesSearch, OpenStreetMap Nominatim or web) "
+                       "and pass lat and lon. radius_meters is clamped to 100-2000 (default 150). Actions: " + _GEO_ACTION_DESC + ". "
+                       "The user can amend it visually in the app.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string", "description": "Geofence / macro name, e.g. Home, Tesco, Gym"},
+                "id": {"type": "string", "description": "Existing geofence id (optional)"},
+                "lat": {"type": "number", "description": "Latitude (required for a new geofence)"},
+                "lon": {"type": "number", "description": "Longitude (required for a new geofence)"},
+                "radius_meters": {"type": "number", "description": "Radius in metres, 100-2000 (default 150)"},
+                "enter_action": dict(_GEO_ACTION_SCHEMA, description="Action when entering: " + _GEO_ACTION_DESC),
+                "enter_value": {"type": "string", "description": "Volume percent, notification text, or message for Grok"},
+                "leave_action": dict(_GEO_ACTION_SCHEMA, description="Action when leaving: " + _GEO_ACTION_DESC),
+                "leave_value": {"type": "string", "description": "Volume percent, notification text, or message for Grok"},
+                "enabled": {"type": "boolean"},
+            },
+            "additionalProperties": False,
+        },
+        "annotations": {"title": "Create or update a geofence", "readOnlyHint": False, "destructiveHint": False,
+                        "idempotentHint": True, "openWorldHint": True},
+    },
+    {
+        "name": "device_geofence_delete",
+        "description": "Delete a geofence from the paired phone by name or id.",
+        "inputSchema": {"type": "object", "properties": {"name": {"type": "string"}, "id": {"type": "string"}},
+                        "additionalProperties": False},
+        "annotations": {"title": "Delete a geofence", "readOnlyHint": False, "destructiveHint": True, "openWorldHint": True},
+    },
+    {
+        "name": "device_geofence_toggle",
+        "description": "Enable or disable a geofence on the paired phone by name or id (omit enabled to flip it).",
+        "inputSchema": {"type": "object", "properties": {"name": {"type": "string"}, "id": {"type": "string"},
+                                                          "enabled": {"type": "boolean"}},
+                        "additionalProperties": False},
+        "annotations": {"title": "Enable or disable a geofence", "readOnlyHint": False, "destructiveHint": False,
+                        "openWorldHint": True},
+    },
 ]
 HANDLERS = {
+    "device_geofence_list": tool_device_geofence_list,
+    "device_geofence_set": tool_device_geofence_set,
+    "device_geofence_delete": tool_device_geofence_delete,
+    "device_geofence_toggle": tool_device_geofence_toggle,
     "device_status": tool_device_status,
     "device_silent_mode": tool_device_silent_mode,
     "device_send_reply": tool_device_send_reply,
@@ -694,7 +876,9 @@ def self_test():
     assert resp[1]["result"]["protocolVersion"] == "2025-06-18"
     assert resp[2]["result"] == {}
     names = [t["name"] for t in resp[3]["result"]["tools"]]
-    assert names == ["device_status", "device_silent_mode", "device_send_reply", "device_fetch_screen"], names
+    assert names == ["device_status", "device_silent_mode", "device_send_reply", "device_fetch_screen",
+                     "device_geofence_list", "device_geofence_set", "device_geofence_delete",
+                     "device_geofence_toggle"], names
     r4 = resp[4]["result"]
     assert not r4["isError"], r4
     info = json.loads(r4["content"][0]["text"])
@@ -710,6 +894,26 @@ def self_test():
     assert any(r.get("error", {}).get("code") == -32700 for r in resp.values())
     assert secret not in p.stdout.decode()
     ok("JSON-RPC initialize / initialized / ping / tools/list / tools/call (device_fetch_screen decrypt + question, validation errors)")
+
+    # 6b. Geofence tools (v1.1.0): listed, argument validation offline, encrypted reply data round-trip
+    for bad_args, tool in (({}, "device_geofence_set"), ({"name": "Home", "enter_action": "dnd_on"}, "device_geofence_set"),
+                           ({"name": "Home", "lat": 95, "lon": 1}, "device_geofence_set"),
+                           ({"name": "Home", "lat": 54.7}, "device_geofence_set"), ({}, "device_geofence_delete")):
+        try:
+            HANDLERS[tool](bad_args)
+            raise AssertionError("bad geofence args accepted: %r" % (bad_args,))
+        except ToolError:
+            pass
+    assert _geo_action({"enter_action": "Silent On"}, "enter_action") == "silent_on"
+    assert _geo_action({"enter_action": "Send to Grok"}, "enter_action") == "grok"
+    geo_json = json.dumps({"geofences": [{"name": "Home", "radiusMeters": 150}], "locationPermissionOk": True})
+    geo_data = base64.b64encode(encrypt_aes_gcm(secret, geo_json.encode())).decode()
+    geo_canon = ack_canonical(1, "g1", 1700000002, True, st, "") + ":" + geo_data
+    assert hmac_hex(secret, geo_canon) != hmac_hex(secret, ack_canonical(1, "g1", 1700000002, True, st, ""))
+    assert json.loads(decrypt_aes_gcm(secret, base64.b64decode(geo_data)).decode())["geofences"][0]["name"] == "Home"
+    i2, raw2 = build_command(secret, "geofence_upsert", json.dumps({"name": "Home", "lat": 54.7, "lon": -6.2}))
+    assert json.loads(decrypt_aes_gcm(secret, base64.b64decode(json.loads(raw2)["payload"])).decode())["name"] == "Home"
+    ok("geofence tools listed, argument validation, encrypted + signed geofence payload/reply data")
 
     # 7. Missing pairing gives a helpful error without leaking anything
     env2 = dict(os.environ)
