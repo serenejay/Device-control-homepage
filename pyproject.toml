@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "android-widget-mcp"
+version = "1.0.1"
+description = "Use your Grok Bot anywhere on Android — MCP server for Android Widget"
+requires-python = ">=3.9"
+dependencies = ["cryptography>=41.0"]
+
+[project.scripts]
+android-widget-mcp = "server:main"
+
+[tool.setuptools]
+py-modules = ["server"]

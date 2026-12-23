@@ -724,7 +724,7 @@ def self_test():
     return 0
 
 
-if __name__ == "__main__":
+def main() -> None:
     if sys.argv[1:] == ["--self-test"]:
         sys.exit(self_test())
     if sys.argv[1:] in (["-h"], ["--help"]):
@@ -734,3 +734,7 @@ if __name__ == "__main__":
         print(SERVER_VERSION)
         sys.exit(0)
     serve()
+
+
+if __name__ == "__main__":
+    main()

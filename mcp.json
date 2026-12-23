@@ -1,9 +1,11 @@
 {
   "mcpServers": {
     "device-control": {
-      "command": "python3",
+      "command": "uvx",
       "args": [
-        "${CURSOR_PLUGIN_ROOT}/server.py"
+        "--from",
+        "git+https://github.com/serenejay/Device-control-homepage",
+        "android-widget-mcp"
       ]
     }
   }
