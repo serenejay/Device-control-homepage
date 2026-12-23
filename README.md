@@ -1,15 +1,18 @@
 # Device Control
 
-**Bring Grok over any Android app in one swipe — with zero screen clutter.**
+<p align="center"><img src="assets/logo-512.png" alt="Device Control logo" width="160"></p>
+
+**Bring your AI assistant over any Android app in one swipe — with zero screen clutter.**
 
 🌐 **Live showcase:** https://serenejay.github.io/Device-control-homepage/
-📦 **Test APK (v0.8.1 preview):** [device-control-v0.8.1-preview.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v0.8.1-preview/device-control-v0.8.1-preview.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v0.8.1-preview)
+📦 **APK (v1.0.0, universal release):** [device-control-v1.0.0.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.0.0/device-control-v1.0.0.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.0.0)
+🔒 **Privacy Policy:** [privacy.html](https://serenejay.github.io/Device-control-homepage/privacy.html) · [PRIVACY.md](PRIVACY.md)
 
-Device Control is a tiny native Android app (~88 KB) that puts a translucent Grok chat right on top of whatever you're doing. Swipe down, tap the **Grok** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
+Device Control is a tiny native Android app (~149 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Device Control** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
 
 <p align="center">
-  <img src="assets/hero-overlay.png" alt="Translucent multi-turn Grok chat overlay over an app" width="260">
-  <img src="assets/quick-settings-tile.png" alt="Android Quick Settings panel with the Grok tile" width="260">
+  <img src="assets/hero-overlay.png" alt="Translucent multi-turn assistant chat overlay over an app" width="260">
+  <img src="assets/quick-settings-tile.png" alt="Android Quick Settings panel with the Device Control tile" width="260">
   <img src="assets/setup-checklist.png" alt="Device Control setup checklist with green checkmarks" width="260">
 </p>
 
@@ -17,33 +20,33 @@ Device Control is a tiny native Android app (~88 KB) that puts a translucent Gro
 
 ## How it works
 
-1. **Swipe down & tap Grok.** Open the Android Quick Settings panel and tap the **Grok** tile over any app. The shade closes and the translucent chat card opens right over your current screen.
+1. **Swipe down & tap Device Control.** Open the Android Quick Settings panel and tap the **Device Control** tile over any app. The shade closes and the translucent chat card opens right over your current screen.
 2. **Ask anything.** Type a question and press Send — or just press Send to ask “What is on my screen?”. Device Control quietly captures on-demand screen context: no recording icon, no “share screen” pop-ups and no app switching.
-3. **Keep chatting.** Your question appears as **You:**, followed by **Grok: Thinking…**, then the answer. Follow-ups continue the same scrollable, multi-turn conversation in the glass overlay.
+3. **Keep chatting.** Your question appears as **You:**, followed by **Assistant: Thinking…**, then the answer. Follow-ups continue the same scrollable, multi-turn conversation in the glass overlay.
 
 ## Features
 
-- 🪶 **~88 KB native Android app** — zero bloat, no heavy frameworks, installs in seconds.
-- ⬇️ **Zero-clutter Quick Settings tile** — launch Grok from the swipe-down panel; closing the card leaves nothing on screen. An optional floating bot bubble is available as a switch.
+- 🪶 **~149 KB native Android app** — zero bloat, no heavy frameworks, installs in seconds.
+- ⬇️ **Zero-clutter Quick Settings tile** — launch the chat from the swipe-down panel; closing the card leaves nothing on screen. An optional floating bot bubble is available as a switch.
 - 🤫 **Silent on-demand screen awareness** — screen context is captured only when you ask, never in the background.
 - 🔐 **End-to-end encrypted bridge** — screen context and questions travel over an end-to-end encrypted bridge secured by your device's private pairing; replies return straight to the overlay.
 - 💬 **Multi-turn conversational overlay** — translucent, scrollable chat that keeps recent context, with proactive visual understanding and live web research when needed.
-- ✅ **Guided setup & remote controls** — a 5-step setup checklist lights up with green ✓ marks as each stage is completed, plus remote device controls such as silent mode.
+- ✅ **Guided setup & remote controls** — a 6-step setup checklist (including your own Webhook URL) lights up with green ✓ marks as each stage is completed, plus remote device controls such as silent mode.
 
-## Test APK preview
+## Download v1.0.0 (universal release)
 
 | | |
 |---|---|
-| **File** | [device-control-v0.8.1-preview.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v0.8.1-preview/device-control-v0.8.1-preview.apk) |
-| **Version** | v0.8.1 (preview build) |
-| **Size** | 90,568 bytes (~88 KB) |
-| **SHA-256** | `a203a970a6d5ef1615d3c39de1a12af14d0a899c7403cd77977711bf193c89cb` |
+| **File** | [device-control-v1.0.0.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.0.0/device-control-v1.0.0.apk) |
+| **Version** | v1.0.0 (universal release) |
+| **Size** | 152,414 bytes (~149 KB) |
+| **SHA-256** | `6c277084992e9bd79e3f8011e2cbc2a005cf92d0fb92a92eabe3ca20374106f8` |
 | **Requires** | Android 8.0+ · Android 11+ recommended for silent on-demand screen context |
 
-The public preview APK lets you explore the full v0.8.1 interface — the dark main screen, the 5-step green-checkmark setup checklist, the Quick Settings tile, the optional floating bubble and the translucent scrollable chat overlay. Live AI responses require pairing with a personal backend, so the preview will not return Grok answers on its own.
+v1.0.0 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
 
 ## Copyright
 
 © 2026 Elliott Whiteside (Serenejay). All Rights Reserved.
 
-Device Control is proprietary software. The preview APK is provided for evaluation and testing only. See [COPYRIGHT.md](COPYRIGHT.md).
+Device Control is proprietary software. See the [Privacy Policy](PRIVACY.md). See [COPYRIGHT.md](COPYRIGHT.md).
