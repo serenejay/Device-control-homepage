@@ -5,7 +5,7 @@
 **Use your Grok Bot anywhere on Android — What's on your screen over any app / game, check phone status, toggle silent mode, (WIP device control)...**
 
 🌐 **Live showcase:** https://serenejay.github.io/Device-control-homepage/
-📦 **APK (v1.0.1, universal release):** [android-widget-v1.0.1.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.0.1/android-widget-v1.0.1.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.0.1)
+📦 **APK (v1.0.2, universal release):** [android-widget-v1.0.2.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.0.2/android-widget-v1.0.2.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.0.2)
 🔒 **Privacy Policy:** [privacy.html](https://serenejay.github.io/Device-control-homepage/privacy.html) · [PRIVACY.md](PRIVACY.md)
 
 Android Widget is a tiny native Android app (~149 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Android Widget** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
@@ -33,17 +33,17 @@ Android Widget is a tiny native Android app (~149 KB) that puts a translucent as
 - 💬 **Multi-turn conversational overlay** — translucent, scrollable chat that keeps recent context, with proactive visual understanding and live web research when needed.
 - ✅ **Guided setup & remote controls** — a 6-step setup checklist (including your own Webhook URL) lights up with green ✓ marks as each stage is completed, plus remote device controls such as silent mode.
 
-## Download v1.0.1 (universal release)
+## Download v1.0.2 (universal release)
 
 | | |
 |---|---|
-| **File** | [android-widget-v1.0.1.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.0.1/android-widget-v1.0.1.apk) |
-| **Version** | v1.0.1 (universal release) |
-| **Size** | 152,411 bytes (~149 KB) |
-| **SHA-256** | `09d8bd996927cb6d28047b288de18b964a6b0a2ad36fe20771861a621ddcc70c` |
+| **File** | [android-widget-v1.0.2.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.0.2/android-widget-v1.0.2.apk) |
+| **Version** | v1.0.2 (universal release) |
+| **Size** | 160,603 bytes (~157 KB) |
+| **SHA-256** | `183674dc62ab298abc31ca1f22f941041ed3cc040b398eb8c27de07fe3997dd5` |
 | **Requires** | Android 8.0+ · Android 11+ recommended for silent on-demand screen context |
 
-v1.0.1 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
+v1.0.2 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
 
 ## Grok Bot Plugin
 
