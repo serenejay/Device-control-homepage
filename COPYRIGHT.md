@@ -15,3 +15,6 @@ No licence, express or implied, is granted to copy, modify, adapt, translate, re
 The source code of Device Control is proprietary and is not published in this repository.
 
 For permission requests, contact the copyright holder.
+
+## Exception for the Grok Bot MCP Plugin Connector
+The thin Grok Bot MCP connector files in this repository (`server.py`, `mcp.json`, `.mcp.json`, `plugin.json`, `.cursor-plugin/plugin.json`, and `skills/device-control/SKILL.md`) are licensed separately under the MIT License (see `LICENSE`). All other materials — including the Device Control Android APK binaries, private Android application source code, showcase website, artwork, and logos — remain proprietary and All Rights Reserved.
