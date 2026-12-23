@@ -28,7 +28,7 @@ Without a pairing code, calling a phone tool returns a helpful setup message and
 
 ## 2. End-to-end test with the Android app (optional)
 
-1. On an Android 11+ phone, install `android-widget-v1.2.2.apk` from https://github.com/serenejay/Device-control-homepage/releases/latest. If Android shows "Restricted settings" for the sideloaded app, open App info → ⋮ → Allow restricted settings.
+1. On an Android 11+ phone, install `android-widget-v1.3.0.apk` from https://github.com/serenejay/Device-control-homepage/releases/latest. If Android shows "Restricted settings" for the sideloaded app, open App info → ⋮ → Allow restricted settings.
 2. Complete the app's checklist: start the bridge, allow display over other apps, and enable the Android Widget Accessibility service.
 3. Save the pairing code shown in the app as the secret `DEVICE_CONTROL_PAIRING`.
 4. Ask the bot to "set up Android Widget Snap & Ask". Following the bundled skill, it creates a muted webhook routine and gives you a Webhook URL. Paste that URL into the app's **Webhook URL** field.

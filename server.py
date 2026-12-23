@@ -15,6 +15,10 @@ Android Widget app:
   device_macro_run       - run a saved UI macro by name or id
   device_macro_delete    - delete a saved UI macro by name or id
   device_watcher_toggle  - enable or disable a smart watcher by name or id
+  device_clipboard_set   - copy text to the phone's clipboard (v1.3.0)
+  device_trigger_list    - list the phone's device triggers (Wi-Fi / charger / battery, v1.3.0)
+  device_trigger_toggle  - enable or disable a device trigger by name or id
+  device_trigger_delete  - delete a device trigger by name or id
 
 Wire protocol (same as the Android app):
   * Pairing code  dc1:<topic>:<secret>  read from $DEVICE_CONTROL_PAIRING.
@@ -48,7 +52,7 @@ import urllib.request
 import uuid
 
 SERVER_NAME = "device-control"
-SERVER_VERSION = "1.2.2"
+SERVER_VERSION = "1.3.0"
 SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
 MQTT_HOST = "broker.emqx.io"
 MQTT_PORT = 8883
@@ -641,6 +645,80 @@ def tool_device_watcher_toggle(args):
     return _macro_send("watcher_toggle", payload)
 
 
+# ---------------------------------------------------------------- clipboard & device triggers (v1.3.0)
+MAX_CLIPBOARD_CHARS = 20000
+TRIGGER_ERRORS = {
+    "trigger_not_found": "No device trigger with that name or id exists on the phone. Use device_trigger_list to see saved triggers.",
+    "empty_text": "There was no text to copy.",
+    "clipboard_failed": "The phone could not write to its clipboard.",
+    "clipboard_unavailable": "The phone's clipboard is not available.",
+    "decrypt_failed": "The phone could not decrypt the request. Check the pairing code.",
+    "unknown_cmd": "The phone does not support this command yet. Install Android Widget v1.3.0 or newer.",
+}
+
+
+def _trigger_send(cmd, payload_obj=None):
+    ack = send_command(cmd, None if payload_obj is None else json.dumps(payload_obj))
+    res = {"command": cmd, "ok": ack["ok"]}
+    if ack["error"]:
+        res["error"] = TRIGGER_ERRORS.get(ack["error"], ack["error"])
+    if ack.get("data"):
+        try:
+            res.update(json.loads(decrypt_aes_gcm(ack["_secret"], base64.b64decode(ack["data"])).decode("utf-8")))
+        except ToolError:
+            raise
+        except Exception:
+            raise ToolError("The phone's reply could not be read.")
+    return res
+
+
+def _trigger_target(args):
+    out = {}
+    v = args.get("name_or_id")
+    if isinstance(v, str) and v.strip():
+        v = v.strip()
+        out["id" if v.startswith("dt_") else "name"] = v
+    for k in ("id", "name"):
+        x = args.get(k)
+        if isinstance(x, str) and x.strip():
+            out[k] = x.strip()
+    if not out:
+        raise ToolError("Give the trigger 'name_or_id' (its name, or its id from device_trigger_list).")
+    return out
+
+
+def tool_device_clipboard_set(args):
+    text = args.get("text")
+    if not isinstance(text, str) or not text:
+        raise ToolError("'text' must be a non-empty string.")
+    if len(text) > MAX_CLIPBOARD_CHARS:
+        raise ToolError("'text' is too long (max %d characters)." % MAX_CLIPBOARD_CHARS)
+    payload = {"text": text}
+    label = args.get("label")
+    if isinstance(label, str) and label.strip():
+        payload["label"] = label.strip()[:80]
+    return _trigger_send("clipboard_set", payload)
+
+
+def tool_device_trigger_list(args):
+    return _trigger_send("device_trigger_list")
+
+
+def tool_device_trigger_toggle(args):
+    payload = _trigger_target(args)
+    if "enabled" in args and args.get("enabled") is not None:
+        payload["enabled"] = _bool_arg(args, "enabled")
+    return _trigger_send("device_trigger_toggle", payload)
+
+
+def tool_device_trigger_delete(args):
+    return _trigger_send("device_trigger_delete", _trigger_target(args))
+
+
+_TRIGGER_TARGET_PROPS = {
+    "name_or_id": {"type": "string", "description": "Trigger name, or its id (starts with dt_)"},
+    "name": {"type": "string"}, "id": {"type": "string"}}
+
 _GEO_ACTION_SCHEMA = {"type": "string", "enum": ["none", "silent_on", "silent_off", "volume", "notify", "grok", "macro"]}
 _GEO_ACTION_DESC = ("none, silent_on (ringer silent, never DND), silent_off (ringer normal), volume (value = percent 0-100), "
                     "notify (value = notification text), grok (value = message/instruction sent to the user's webhook routine), "
@@ -785,6 +863,39 @@ TOOLS = [
         "annotations": {"title": "Enable or disable a smart watcher", "readOnlyHint": False, "destructiveHint": False,
                         "openWorldHint": True},
     },
+    {
+        "name": "device_clipboard_set",
+        "description": "Copy text (for example a draft reply, link or note) to the paired phone's clipboard so the user can "
+                       "paste it into any app with one tap. The phone shows 'Copied to clipboard'.",
+        "inputSchema": {"type": "object", "properties": {
+            "text": {"type": "string", "description": "Text to put on the phone's clipboard"},
+            "label": {"type": "string", "description": "Optional clipboard label"}},
+                        "required": ["text"], "additionalProperties": False},
+        "annotations": {"title": "Copy text to the phone clipboard", "readOnlyHint": False, "destructiveHint": False,
+                        "openWorldHint": True},
+    },
+    {
+        "name": "device_trigger_list",
+        "description": "List the device triggers saved on the paired phone (Wi-Fi connected/disconnected, charger plugged in/"
+                       "unplugged, battery low), with their ids, optional time windows, actions and enabled state.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "annotations": {"title": "List device triggers", "readOnlyHint": True, "openWorldHint": True},
+    },
+    {
+        "name": "device_trigger_toggle",
+        "description": "Enable or disable a device trigger on the paired phone by name or id (omit enabled to flip it).",
+        "inputSchema": {"type": "object", "properties": dict(_TRIGGER_TARGET_PROPS, enabled={"type": "boolean"}),
+                        "additionalProperties": False},
+        "annotations": {"title": "Enable or disable a device trigger", "readOnlyHint": False, "destructiveHint": False,
+                        "openWorldHint": True},
+    },
+    {
+        "name": "device_trigger_delete",
+        "description": "Delete a device trigger from the paired phone by name or id.",
+        "inputSchema": {"type": "object", "properties": dict(_TRIGGER_TARGET_PROPS), "additionalProperties": False},
+        "annotations": {"title": "Delete a device trigger", "readOnlyHint": False, "destructiveHint": True,
+                        "openWorldHint": True},
+    },
 ]
 HANDLERS = {
     "device_geofence_list": tool_device_geofence_list,
@@ -795,6 +906,10 @@ HANDLERS = {
     "device_macro_run": tool_device_macro_run,
     "device_macro_delete": tool_device_macro_delete,
     "device_watcher_toggle": tool_device_watcher_toggle,
+    "device_clipboard_set": tool_device_clipboard_set,
+    "device_trigger_list": tool_device_trigger_list,
+    "device_trigger_toggle": tool_device_trigger_toggle,
+    "device_trigger_delete": tool_device_trigger_delete,
     "device_status": tool_device_status,
     "device_silent_mode": tool_device_silent_mode,
     "device_send_reply": tool_device_send_reply,
@@ -984,7 +1099,8 @@ def self_test():
     assert names == ["device_status", "device_silent_mode", "device_send_reply", "device_fetch_screen",
                      "device_geofence_list", "device_geofence_set", "device_geofence_delete",
                      "device_geofence_toggle", "device_macro_list", "device_macro_run",
-                     "device_macro_delete", "device_watcher_toggle"], names
+                     "device_macro_delete", "device_watcher_toggle",
+                     "device_clipboard_set", "device_trigger_list", "device_trigger_toggle", "device_trigger_delete"], names
     r4 = resp[4]["result"]
     assert not r4["isError"], r4
     info = json.loads(r4["content"][0]["text"])
@@ -1036,6 +1152,25 @@ def self_test():
     i3, raw3 = build_command(secret, "watcher_toggle", json.dumps({"name": "W", "enabled": False}))
     assert json.loads(decrypt_aes_gcm(secret, base64.b64decode(json.loads(raw3)["payload"])).decode())["enabled"] is False
     ok("UI macro / watcher tools listed, name_or_id handling, argument validation, encrypted macro payload")
+
+    # 6d. Clipboard / device trigger tools (v1.3.0): listed, argument validation offline, encrypted payload round-trip
+    assert SERVER_VERSION == "1.3.0"
+    for t in ("device_clipboard_set", "device_trigger_list", "device_trigger_toggle", "device_trigger_delete"):
+        assert t in HANDLERS and any(x["name"] == t for x in TOOLS), t
+    assert _trigger_target({"name_or_id": "Bedtime silent"}) == {"name": "Bedtime silent"}
+    assert _trigger_target({"name_or_id": "dt_12ab"}) == {"id": "dt_12ab"}
+    for bad_args, tool in (({}, "device_clipboard_set"), ({"text": ""}, "device_clipboard_set"),
+                           ({"text": 5}, "device_clipboard_set"), ({"text": "x" * (MAX_CLIPBOARD_CHARS + 1)}, "device_clipboard_set"),
+                           ({}, "device_trigger_toggle"), ({"name_or_id": " "}, "device_trigger_delete")):
+        try:
+            HANDLERS[tool](bad_args)
+            raise AssertionError("bad v1.3.0 args accepted: %r" % (bad_args,))
+        except ToolError:
+            pass
+    i4, raw4 = build_command(secret, "clipboard_set", json.dumps({"text": "Draft reply", "label": "Grok"}))
+    dec4 = json.loads(decrypt_aes_gcm(secret, base64.b64decode(json.loads(raw4)["payload"])).decode())
+    assert dec4["text"] == "Draft reply" and dec4["label"] == "Grok"
+    ok("clipboard + device trigger tools listed, argument validation, encrypted clipboard payload")
 
     # 7. Missing pairing gives a helpful error without leaking anything
     env2 = dict(os.environ)

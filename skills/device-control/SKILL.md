@@ -34,7 +34,7 @@ All tools read the pairing code from the `DEVICE_CONTROL_PAIRING` secret. Never 
 ## First-time setup (3 steps)
 
 **Step 1: Install the Android app.**
-Ask the user to download `android-widget-v1.2.2.apk` on their Android 11+ phone from
+Ask the user to download `android-widget-v1.3.0.apk` on their Android 11+ phone from
 https://github.com/serenejay/Device-control-homepage/releases/latest and install it.
 Because it is installed outside the Play Store, Android may show a "Restricted settings" notice when they turn on Accessibility. The app explains how to allow it (App info → ⋮ → Allow restricted settings).
 Then the user completes the app's setup checklist: start the bridge, allow the overlay, and turn on the Android Widget Accessibility service (used to take one screenshot when they tap Send, and for UI macros and smart watchers). After updating the app, toggle it off and on once so Android enables UI reading and taps.
@@ -89,6 +89,11 @@ Use `device_geofence_list`, `device_geofence_toggle` and `device_geofence_delete
 - **List / remove:** `device_macro_list` shows saved macros and watchers; `device_macro_delete` removes a macro the user asked to delete.
 - **Smart Watchers:** optional on-device watchers that react when chosen text or buttons appear in an app the user picks. Turn them on or off with `device_watcher_toggle`.
 - If a reply says Accessibility is not running, ask the user to turn on the Android Widget Accessibility service (toggle off and on once after an update).
+
+## Clipboard and Device Triggers (app v1.3.0+)
+
+- **Copy to phone:** when the user wants a draft, link or note on their phone to paste elsewhere, use `device_clipboard_set` with `text`. The phone shows "Copied to clipboard".
+- **Device Triggers:** free on-device rules for Wi-Fi connected/disconnected, charger plugged in/unplugged and battery low, with optional time windows. The user adds them in **Android Widget > Device Triggers**. Use `device_trigger_list` to show them, `device_trigger_toggle` to enable/disable one, and `device_trigger_delete` only when the user asks.
 
 ## Privacy and safety
 

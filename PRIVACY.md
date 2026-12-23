@@ -22,7 +22,12 @@ Android Widget is an Android app made by Elliott Whiteside (Serenejay). This pol
 | Internet | Sends your encrypted screenshot and question, and receives encrypted replies. |
 | Notifications, foreground service, battery exemption | Keeps the small bridge that receives replies running reliably. |
 | Location and background location (optional, v1.1.0) | Used only if you open or enable **Geofences** (location macros). Android's built-in proximity alerts detect when your phone enters or leaves a place you saved. The app asks for this permission only when you use Geofences. |
-| Start at boot | Re-registers your saved geofences after the phone restarts. |
+| Start at boot | Re-registers your saved geofences after the phone restarts, and restarts the bridge so device triggers keep working. |
+| Microphone (optional, v1.3.0) | Used only when you tap the **Mic** button in the chat card to speak your question. Speech is turned into text by Android's built-in speech recognition service; Android Widget does not record or store audio. The permission is requested only the first time you tap Mic. |
+| Shared text and images (v1.3.0) | When you share a link, text or image to **Ask Android Widget**, it is placed in the chat card. A shared image is sent to your paired assistant only when you tap Send. |
+| Clipboard (v1.3.0) | The app writes to your clipboard only when you tap **Copy** on a reply (or long-press it), or when your paired assistant sends a signed copy-to-clipboard command. It never reads your clipboard. |
+| Wi-Fi state and battery (v1.3.0) | Used only for optional **Device Triggers**. The app notices Wi-Fi connect/disconnect, charger plug/unplug and battery level on your phone to run your saved rules. Nothing is uploaded unless a rule uses Ping Grok. |
+| Backup files (v1.3.0) | **Export Backup** writes your settings to a file you choose, and **Import Backup** reads a file you choose, through Android's file picker. Backups include your pairing secret and Webhook URL, so keep them private. |
 
 ## Geofences (optional)
 
@@ -31,6 +36,14 @@ Geofences are off until you create one. Saved places (name, coordinates, radius 
 ## UI Clicking Macros and Smart Watchers (optional, v1.2.0)
 
 Macros and watchers do nothing until you record, run or enable one. When you record a macro, the app saves the apps you open, the labels, descriptions and IDs of the buttons you click, tap positions and timing. Saved macros, pinned shortcuts and watchers (including the app and text each watcher looks for) are stored only in the app's private storage on your phone. Replaying a macro or running a watcher happens entirely on your phone. The Accessibility UI reading used for macros and watchers stays on your device and is **never uploaded**, unless you separately and explicitly use Screen & Ask by tapping Send. Macro and watcher commands from your paired assistant (list, run, delete, enable or disable) are encrypted with your pairing secret, like geofence commands.
+
+## Voice Input, Sharing, Clipboard, Device Triggers and Backup (optional, v1.3.0)
+
+- **Mic button:** speech-to-text uses Android's built-in speech recognition (on-device when your phone supports it). Audio is handled by that system service under its own privacy policy and is not stored by Android Widget. Only the recognised text goes into the chat box, and it is sent only when you tap Send.
+- **Share sheet:** shared text, links or images stay on your phone until you tap Send.
+- **Clipboard:** writing only; the app does not read your clipboard.
+- **Device Triggers:** rules and events stay on your phone. A rule with the Ping Grok action sends its short message to your own Webhook URL, signed with your pairing secret.
+- **Backup:** backup files are saved wherever you choose and are never uploaded by the app.
 
 ## Where your data goes
 
