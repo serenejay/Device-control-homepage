@@ -8,7 +8,7 @@
 📦 **APK (v1.1.0, universal release):** [android-widget-v1.1.0.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.1.0/android-widget-v1.1.0.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.1.0)
 🔒 **Privacy Policy:** [privacy.html](https://serenejay.github.io/Device-control-homepage/privacy.html) · [PRIVACY.md](PRIVACY.md)
 
-Android Widget is a tiny native Android app (~149 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Android Widget** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
+Android Widget is a tiny native Android app (~177 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Android Widget** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
 
 <p align="center">
   <img src="assets/hero-overlay.png" alt="Translucent multi-turn assistant chat overlay over an app" width="260">
@@ -26,12 +26,15 @@ Android Widget is a tiny native Android app (~149 KB) that puts a translucent as
 
 ## Features
 
-- 🪶 **~149 KB native Android app** — zero bloat, no heavy frameworks, installs in seconds.
+- 🪶 **~177 KB native Android app** — zero bloat, no heavy frameworks, installs in seconds.
 - ⬇️ **Zero-clutter Quick Settings tile** — launch the chat from the swipe-down panel; closing the card leaves nothing on screen. An optional floating bot bubble is available as a switch.
 - 🤫 **Silent on-demand screen awareness** — screen context is captured only when you ask, never in the background.
 - 🔐 **End-to-end encrypted bridge** — screen context and questions travel over an end-to-end encrypted bridge secured by your device's private pairing; replies return straight to the overlay.
 - 💬 **Multi-turn conversational overlay** — translucent, scrollable chat that keeps recent context, with proactive visual understanding and live web research when needed.
 - ✅ **Guided setup & remote controls** — a 6-step setup checklist (including your own Webhook URL) lights up with green ✓ marks as each stage is completed, plus remote device controls such as silent mode.
+- 🎯 **Highlight & Ask (Lens-style crop)** — tap the crop icon and drag a box over any part of your screen (no blur or dimming) so your assistant focuses on just that area.
+- 📍 **Geofences (Location Macros)** — drop a pin on an interactive OpenStreetMap map, adjust the circular radius (100–2000 m), and run On Enter / On Leave actions (Silent, Volume, Notification, or Send to Grok) — set up visually in the app or from Grok Bot chat.
+- 🔗 **Resizable overlay, clickable links & long-press copy** — drag the bottom-right grip to resize the chat card live, tap links straight into your browser, and long-press any reply to copy.
 
 ## Download v1.1.0 (universal release)
 
