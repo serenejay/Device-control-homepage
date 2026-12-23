@@ -1,6 +1,6 @@
-# Device Control: reviewer guide
+# Android Widget: reviewer guide
 
-Thank you for reviewing **Device Control**. This plugin is a small local MCP server (`server.py`) plus a setup skill. It connects a user's own Android phone (running the Device Control app) to their Grok Bot.
+Thank you for reviewing **Android Widget**. This plugin is a small local MCP server (`server.py`) plus a setup skill. It connects a user's own Android phone (running the Android Widget app) to their Grok Bot.
 
 ## 1. Offline test (no phone, no account, no network)
 
@@ -28,13 +28,13 @@ Without a pairing code, calling a phone tool returns a helpful setup message and
 
 ## 2. End-to-end test with the Android app (optional)
 
-1. On an Android 11+ phone, install `device-control-v1.0.0.apk` from https://github.com/serenejay/Device-control-homepage/releases/latest. If Android shows "Restricted settings" for the sideloaded app, open App info → ⋮ → Allow restricted settings.
-2. Complete the app's checklist: start the bridge, allow display over other apps, and enable the Device Control Accessibility service.
+1. On an Android 11+ phone, install `android-widget-v1.0.1.apk` from https://github.com/serenejay/Device-control-homepage/releases/latest. If Android shows "Restricted settings" for the sideloaded app, open App info → ⋮ → Allow restricted settings.
+2. Complete the app's checklist: start the bridge, allow display over other apps, and enable the Android Widget Accessibility service.
 3. Save the pairing code shown in the app as the secret `DEVICE_CONTROL_PAIRING`.
-4. Ask the bot to "set up Device Control Snap & Ask". Following the bundled skill, it creates a muted webhook routine and gives you a Webhook URL. Paste that URL into the app's **Webhook URL** field.
+4. Ask the bot to "set up Android Widget Snap & Ask". Following the bundled skill, it creates a muted webhook routine and gives you a Webhook URL. Paste that URL into the app's **Webhook URL** field.
 5. Ask the bot "What's my phone status?" → `device_status` returns the ringer and mode.
 6. Ask the bot "Put my phone on silent" → `device_silent_mode` with `enabled: true`. The ringer goes silent; Do Not Disturb is unchanged.
-7. On the phone, open the Device Control chat card (Quick Settings tile), type a question about the screen and tap **Send**. The answer appears in the card.
+7. On the phone, open the Android Widget chat card (Quick Settings tile), type a question about the screen and tap **Send**. The answer appears in the card.
 
 ## 3. Privacy and Accessibility
 
@@ -46,4 +46,4 @@ Without a pairing code, calling a phone tool returns a helpful setup message and
 
 ## 4. Licensing
 
-The connector plugin in this repository is MIT licensed. The Device Control Android app and logo are proprietary, © 2026 Elliott Whiteside (Serenejay). See [LICENSE](LICENSE).
+The connector plugin in this repository is MIT licensed. The Android Widget Android app and logo are proprietary, © 2026 Elliott Whiteside (Serenejay). See [LICENSE](LICENSE).

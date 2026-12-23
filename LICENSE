@@ -24,13 +24,13 @@ SOFTWARE.
 
 Scope note
 
-This MIT License covers only the Device Control connector plugin in this
+This MIT License covers only the Android Widget connector plugin in this
 repository (server.py, the bundled skill, manifests and documentation).
 
-The companion Device Control Android app (APK) is separate proprietary
+The companion Android Widget Android app (APK) is separate proprietary
 software: (c) 2026 Elliott Whiteside (Serenejay). All Rights Reserved.
 It is not covered by this MIT License. See
 https://github.com/serenejay/Device-control-homepage/blob/main/COPYRIGHT.md
 
-The logo in assets/ is part of the Device Control branding and is
+The logo in assets/ is part of the Android Widget branding and is
 (c) 2026 Elliott Whiteside (Serenejay). All Rights Reserved.

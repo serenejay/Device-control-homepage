@@ -1,7 +1,9 @@
 {
   "name": "device-control",
-  "version": "1.0.0",
-  "description": "Connect your Android phone to your Grok Bot with the Device Control app: check phone status, switch silent mode, and ask questions about what is on your screen (Snap & Ask) with answers shown in a chat card on the phone.",
+  "displayName": "Android Widget",
+  "title": "Android Widget",
+  "version": "1.0.1",
+  "description": "Use your Grok Bot anywhere on Android — What's on your screen over any app / game, check phone status, toggle silent mode, (WIP device control)...",
   "author": {
     "name": "Serenejay",
     "url": "https://github.com/serenejay"

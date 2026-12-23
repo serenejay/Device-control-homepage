@@ -1,8 +1,8 @@
-# Device Control — Privacy Policy
+# Android Widget — Privacy Policy
 
 **Last updated:** 23 December 2026
 
-Device Control is an Android app made by Elliott Whiteside (Serenejay). This policy explains what the app does with your data.
+Android Widget is an Android app made by Elliott Whiteside (Serenejay). This policy explains what the app does with your data.
 
 ## Summary
 
@@ -33,15 +33,15 @@ Your pairing code and webhook URL are stored only in the app's private storage o
 
 ## Third parties
 
-The relay (ntfy.sh) and your chosen assistant provider process encrypted data in transit. Their own privacy policies apply to their services. Device Control does not sell or share your data.
+The relay (ntfy.sh) and your chosen assistant provider process encrypted data in transit. Their own privacy policies apply to their services. Android Widget does not sell or share your data.
 
 ## Data retention and deletion
 
-Encrypted screenshots on the relay expire automatically after a short time. To remove all local data (pairing code, webhook URL and settings), go to **Settings → Apps → Device Control → Storage → Clear data**, or uninstall the app.
+Encrypted screenshots on the relay expire automatically after a short time. To remove all local data (pairing code, webhook URL and settings), go to **Settings → Apps → Android Widget → Storage → Clear data**, or uninstall the app.
 
 ## Children
 
-Device Control is not directed at children and does not knowingly collect personal information from anyone.
+Android Widget is not directed at children and does not knowingly collect personal information from anyone.
 
 ## Changes
 

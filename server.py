@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Device Control MCP server (stdio, JSON-RPC 2.0, newline-delimited).
+"""Android Widget MCP server (stdio, JSON-RPC 2.0, newline-delimited).
 
 Lets a Grok Bot check and control the user's own paired Android phone running the
-Device Control app:
+Android Widget app:
   device_status        - read ringer / silent / overlay / accessibility state
   device_silent_mode   - switch the ringer between silent and normal (never DND)
   device_send_reply    - show a short text reply in the phone's chat overlay
@@ -19,7 +19,7 @@ Wire protocol (same as the Android app):
 Requires Python 3.8+ and the 'cryptography' package (pip install cryptography).
 Run  python3 server.py --self-test  for an offline test (no network traffic).
 
-MIT License - (c) 2026 Elliott Whiteside (Serenejay). The Device Control Android
+MIT License - (c) 2026 Elliott Whiteside (Serenejay). The Android Widget Android
 app itself is proprietary; see LICENSE.
 """
 import base64
@@ -106,7 +106,7 @@ def decrypt_aes_gcm(secret, blob):
     except InvalidTag:
         raise ToolError("Decryption failed: the data was not encrypted with this phone's pairing "
                         "secret, or it is damaged. Check that DEVICE_CONTROL_PAIRING matches the "
-                        "pairing code shown in the Device Control app.")
+                        "pairing code shown in the Android Widget app.")
 
 
 def b64_decode_loose(value):
@@ -119,9 +119,9 @@ def b64_decode_loose(value):
         raise ToolError("Value is not valid base64.")
 
 
-PAIRING_HELP = ("Save your phone's pairing code (shown in the Device Control app, format "
+PAIRING_HELP = ("Save your phone's pairing code (shown in the Android Widget app, format "
                 "dc1:<topic>:<secret>) as the secret DEVICE_CONTROL_PAIRING in Settings -> Vault, "
-                "then reconnect the Device Control plugin.")
+                "then reconnect the Android Widget plugin.")
 
 
 def parse_pairing(value):
@@ -239,7 +239,7 @@ def send_command(cmd, payload_text=None, wait=12.0):
     except ToolError:
         raise
     except Exception as e:
-        raise ToolError(f"Could not reach the Device Control message broker ({MQTT_HOST}:{MQTT_PORT}): "
+        raise ToolError(f"Could not reach the Android Widget message broker ({MQTT_HOST}:{MQTT_PORT}): "
                         f"{type(e).__name__}. Check the internet connection.")
     try:
         mqtt_subscribe(sock, f"{topic}/ack")
@@ -268,7 +268,7 @@ def send_command(cmd, payload_text=None, wait=12.0):
                 raise ToolError("The phone's reply had an invalid signature and was ignored.")
             return {"ok": bool(a.get("ok")), "state": str(a.get("state", "")), "error": str(a.get("error", ""))}
         raise ToolError("No reply from the phone within %d seconds. Make sure the phone is online and "
-                        "the Device Control bridge/listener is running (open the app and check its "
+                        "the Android Widget bridge/listener is running (open the app and check its "
                         "setup checklist)." % int(wait))
     finally:
         try:
@@ -455,7 +455,7 @@ TOOLS = [
     {
         "name": "device_status",
         "description": "Check the paired Android phone: ringer mode (normal/vibrate/silent), silent mode, Do Not "
-                       "Disturb state, whether the Device Control chat overlay is on, and whether Accessibility "
+                       "Disturb state, whether the Android Widget chat overlay is on, and whether Accessibility "
                        "(needed for Snap & Ask screenshots) is ready. Read-only; changes nothing.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
         "annotations": {"title": "Phone status", "readOnlyHint": True, "openWorldHint": True},
@@ -476,7 +476,7 @@ TOOLS = [
     },
     {
         "name": "device_send_reply",
-        "description": "Show a short text reply in the Device Control translucent chat overlay on the paired "
+        "description": "Show a short text reply in the Android Widget translucent chat overlay on the paired "
                        "phone (for example the answer to a Snap & Ask question). Keep it concise and plain text.",
         "inputSchema": {
             "type": "object",
@@ -489,7 +489,7 @@ TOOLS = [
     },
     {
         "name": "device_fetch_screen",
-        "description": "Download and decrypt the screenshot from a Device Control Snap & Ask request and save it "
+        "description": "Download and decrypt the screenshot from an Android Widget Snap & Ask request and save it "
                        "as a JPEG on this computer so you can view it. Pass attachment_url and q_enc exactly as "
                        "received in the Snap & Ask webhook body {v, ts, attachment_url, q_enc}. Returns the saved "
                        "file path, image size, and the user's decrypted question.",
@@ -549,7 +549,7 @@ def handle(msg):
             "protocolVersion": ver,
             "capabilities": {"tools": {"listChanged": False}},
             "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION},
-            "instructions": "Device Control tools talk only to the user's own paired Android phone. "
+            "instructions": "Android Widget tools talk only to the user's own paired Android phone. "
                             "Requires the DEVICE_CONTROL_PAIRING secret. See the device-control skill for setup.",
         })
     if method == "ping":
