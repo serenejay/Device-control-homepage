@@ -19,6 +19,10 @@ Android Widget is a tiny native Android app (~177 KB) that puts a translucent as
 
 *Illustrative mockups of the v1.1.0 experience.*
 
+## Demo video
+
+🎬 **[Watch the Android Widget v1.1.0 feature walkthrough (MP4)](https://raw.githubusercontent.com/serenejay/Device-control-homepage/main/assets/demo.mp4)** — Quick Settings launch, translucent glass chat with clickable links & corner resize, Highlight & Ask crop, and visual Geofences.
+
 ## How it works
 
 1. **Swipe down & tap Android Widget.** Open the Android Quick Settings panel and tap the **Android Widget** tile over any app. The shade closes and the translucent chat card opens right over your current screen.

@@ -63,6 +63,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;word
 footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0 44px;color:var(--muted);font-size:14px;text-align:center}
 footer p{margin:6px 0}
 @media (max-width:1080px) and (min-width:881px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery .shot img{max-width:380px;margin:0 auto}}
+.demo-wrap{padding:20px;max-width:920px;margin:0 auto}.demo-wrap video{width:100%;height:auto;display:block;border-radius:16px;background:#060B17;box-shadow:0 20px 50px rgba(0,0,0,.45)}
 @media (max-width:880px){.hero,.dl{grid-template-columns:1fr}.hero{padding-top:24px}.steps,.features,.gallery{grid-template-columns:1fr}.privacy{grid-template-columns:1fr}.navlinks{display:none}.gallery .shot img{max-width:420px;margin:0 auto}}
 </style>
 </head>
@@ -70,7 +71,7 @@ footer p{margin:6px 0}
 <div class="wrap">
 <nav>
  <a class="brand" href="#"><img src="assets/logo-512.png" alt="Android Widget logo" width="36" height="36" style="border-radius:9px">Android Widget</a>
- <div class="navlinks"><a href="#how">How it works</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#download">Download</a><a href="privacy.html">Privacy</a></div>
+ <div class="navlinks"><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#download">Download</a><a href="privacy.html">Privacy</a></div>
 </nav>
 
 <header class="hero">
@@ -86,6 +87,16 @@ footer p{margin:6px 0}
  </div>
  <div class="heroimg"><img src="assets/hero-overlay.png" alt="The translucent assistant chat overlay floating over a social media post, showing a multi-turn conversation" width="1080" height="1920"></div>
 </header>
+
+<section id="demo">
+ <h2>See it in action</h2>
+ <p class="lead">A quick walkthrough of Quick Settings launch, translucent glass chat, Highlight &amp; Ask cropping, and the visual Geofences editor.</p>
+ <div class="demo-wrap glass">
+  <video controls playsinline preload="metadata" src="assets/demo.mp4">
+   Your browser does not support embedded video — <a href="assets/demo.mp4">download demo.mp4</a>.
+  </video>
+ </div>
+</section>
 
 <section id="how">
  <h2>How it works</h2>
