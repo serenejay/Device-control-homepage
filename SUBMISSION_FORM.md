@@ -10,7 +10,7 @@ Form: https://x.ai/bot/marketplace/submit-a-plugin
    - https://raw.githubusercontent.com/serenejay/Device-control-homepage/main/.cursor-plugin/plugin.json
    - https://raw.githubusercontent.com/serenejay/Device-control-homepage/main/assets/logo-512.png
    - https://github.com/serenejay/Device-control-homepage/blob/main/PRIVACY.md
-   - https://github.com/serenejay/Device-control-homepage/releases/latest (should offer `android-widget-v1.1.0.apk`)
+   - https://github.com/serenejay/Device-control-homepage/releases/latest (should offer `android-widget-v1.2.2.apk`)
 
 ## 01 You and your organization
 
@@ -43,9 +43,9 @@ Android Widget connects your Android phone to your Grok Bot. Check your phone's 
 ```
 Offline (no phone needed): clone https://github.com/serenejay/Device-control-homepage, install the dependency with "pip install cryptography", then run "python3 server.py --self-test". It checks the MCP JSON-RPC handshake, the eight tools (including the geofence tools) and the AES-256-GCM / HMAC-SHA256 round-trips, and sends no network traffic.
 
-End-to-end: install android-widget-v1.1.0.apk from https://github.com/serenejay/Device-control-homepage/releases/latest on an Android 11+ phone and complete the app's checklist. Save the pairing code shown in the app as the secret DEVICE_CONTROL_PAIRING. Ask the bot to set up Android Widget Snap & Ask; it creates a muted webhook routine and gives you its Webhook URL, which you paste into the app. Then ask the bot for the phone status or to turn silent mode on, and on the phone open the Android Widget chat card, ask a question and tap Send to see the answer in the card.
+End-to-end: install android-widget-v1.2.2.apk from https://github.com/serenejay/Device-control-homepage/releases/latest on an Android 11+ phone and complete the app's checklist. Save the pairing code shown in the app as the secret DEVICE_CONTROL_PAIRING. Ask the bot to set up Android Widget Snap & Ask; it creates a muted webhook routine and gives you its Webhook URL, which you paste into the app. Then ask the bot for the phone status or to turn silent mode on, and on the phone open the Android Widget chat card, ask a question and tap Send to see the answer in the card.
 
 Accessibility is used only to take one screenshot when the user taps Send. There is no background capture or monitoring. Full steps: REVIEWER_GUIDE.md in the repository.
 ```
 
-Tick **"I've tested it locally and in the app, and it works as expected"** only after you have tried the v1.1.0 app with the plugin yourself, then submit. Every submission is reviewed before it is listed.
+Tick **"I've tested it locally and in the app, and it works as expected"** only after you have tried the v1.2.2 app with the plugin yourself, then submit. Every submission is reviewed before it is listed.

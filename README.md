@@ -5,10 +5,10 @@
 **Use your Grok Bot anywhere on Android — What's on your screen over any app / game, check phone status, toggle silent mode, (WIP device control)...**
 
 🌐 **Live showcase:** https://serenejay.github.io/Device-control-homepage/
-📦 **APK (v1.1.0, universal release):** [android-widget-v1.1.0.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.1.0/android-widget-v1.1.0.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.1.0)
+📦 **APK (v1.2.2, universal release):** [android-widget-v1.2.2.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.2.2/android-widget-v1.2.2.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.2.2)
 🔒 **Privacy Policy:** [privacy.html](https://serenejay.github.io/Device-control-homepage/privacy.html) · [PRIVACY.md](PRIVACY.md)
 
-Android Widget is a tiny native Android app (~177 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Android Widget** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
+Android Widget is a tiny native Android app (~205 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Android Widget** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
 
 <p align="center">
   <img src="assets/hero-overlay.png" alt="Translucent multi-turn assistant chat overlay over an app" width="210">
@@ -17,7 +17,7 @@ Android Widget is a tiny native Android app (~177 KB) that puts a translucent as
   <img src="assets/geofences-editor.png" alt="Android Widget Geofences map editor with circular radius and enter/leave actions" width="210">
 </p>
 
-*Illustrative mockups of the v1.1.0 experience.*
+*Illustrative mockups of the app experience.*
 
 ## Demo video
 
@@ -31,27 +31,29 @@ Android Widget is a tiny native Android app (~177 KB) that puts a translucent as
 
 ## Features
 
-- 🪶 **~177 KB native Android app** — zero bloat, no heavy frameworks, installs in seconds.
+- 🪶 **~205 KB native Android app** — zero bloat, no heavy frameworks, installs in seconds.
 - ⬇️ **Zero-clutter Quick Settings tile** — launch the chat from the swipe-down panel; closing the card leaves nothing on screen. An optional floating bot bubble is available as a switch.
 - 🤫 **Silent on-demand screen awareness** — screen context is captured only when you ask, never in the background.
 - 🔐 **End-to-end encrypted bridge** — screen context and questions travel over an end-to-end encrypted bridge secured by your device's private pairing; replies return straight to the overlay.
 - 💬 **Multi-turn conversational overlay** — translucent, scrollable chat that keeps recent context, with proactive visual understanding and live web research when needed.
 - ✅ **Guided setup & remote controls** — a 6-step setup checklist (including your own Webhook URL) lights up with green ✓ marks as each stage is completed, plus remote device controls such as silent mode.
 - 🎯 **Highlight & Ask (Lens-style crop)** — tap the crop icon and drag a box over any part of your screen (no blur or dimming) so your assistant focuses on just that area.
-- 📍 **Geofences (Location Macros)** — drop a pin on an interactive OpenStreetMap map, adjust the circular radius (100–2000 m), and run On Enter / On Leave actions (Silent, Volume, Notification, or Send to Grok) — set up visually in the app or from Grok Bot chat.
+- 📍 **Geofences (Location Macros)** — drop a pin on an interactive OpenStreetMap map, adjust the circular radius (100–2000 m), and run On Enter / On Leave actions (Silent, Volume, Notification, Send to Grok, or Run Macro) — set up visually in the app or from Grok Bot chat.
+- 🖱️ **UI Clicking Macros** — record a series of app opens and UI clicks by demonstration, then replay them with one tap from a home-screen shortcut, a Geofence (*Run Macro*), or Grok Bot chat. Replays run 100% locally on your phone, with zero AI usage.
+- 👀 **Smart Watchers (optional)** — on-device watchers that react when chosen text or buttons appear in an app you pick, and run a local action for you.
 - 🔗 **Resizable overlay, clickable links & long-press copy** — drag the bottom-right grip to resize the chat card live, tap links straight into your browser, and long-press any reply to copy.
 
-## Download v1.1.0 (universal release)
+## Download v1.2.2 (universal release)
 
 | | |
 |---|---|
-| **File** | [android-widget-v1.1.0.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.1.0/android-widget-v1.1.0.apk) |
-| **Version** | v1.1.0 (universal release) |
-| **Size** | 181,156 bytes (~177 KB) |
-| **SHA-256** | `fcfb98761ba345de9822f3062ed1780c2d1a9d590040610fe0d730fe7a000e58` |
+| **File** | [android-widget-v1.2.2.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.2.2/android-widget-v1.2.2.apk) |
+| **Version** | v1.2.2 (universal release) |
+| **Size** | 209,826 bytes (~205 KB) |
+| **SHA-256** | `a8605002e4e56d88b10169e07b9c2bd6fa6514bf31ac2fee1434f1150c2f163f` |
 | **Requires** | Android 8.0+ · Android 11+ recommended for silent on-demand screen context |
 
-v1.1.0 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
+v1.2.2 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
 
 ## What's new in v1.1.0: Geofences (Location Macros)
 
@@ -59,6 +61,15 @@ v1.1.0 is the universal release: it contains no built-in endpoint. Each user pas
 - **Test Enter / Test Leave** buttons try the actions straight away.
 - Set up from chat too: ask your Grok Bot "set up a trigger at Antrim Tesco..." and it creates the geofence on your phone; adjust it on the map in the app.
 - Location permission is optional and only requested when you use Geofences. Saved places stay on your phone.
+
+## What's new in v1.2.2: UI Clicking Macros
+
+- **Record by demonstration:** in **Android Widget > Macros**, tap **+ Record Macro**, tap the recording notification to start, then open apps and click buttons as usual. The live step count shows in the notification; tap **Stop & Save** and give it a name. The notification panel, Quick Settings, keyboards and system screens are left out of recordings.
+- **Replay anytime:** press **Run** in the Macros list, pin the macro to your **home screen** as a one-tap icon, choose **Run Macro** as a Geofence On Enter / On Leave action, or ask your Grok Bot ("run my morning macro").
+- **Reliable playback:** on replay, the macro waits for each app to open and for each button to appear before clicking it.
+- **Smart Watchers:** optional on-device watchers listed alongside your macros, which you can switch on or off in the app or from chat.
+- **Private and free to run:** recordings, macros and watchers are stored and run only on your phone. Replaying a macro uses no AI.
+- After updating, toggle the **Android Widget** Accessibility service **off and on once** so Android enables UI reading and taps.
 
 ## Grok Bot Plugin
 

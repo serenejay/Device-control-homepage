@@ -11,6 +11,10 @@ Android Widget app:
   device_geofence_set    - create or update a named geofence on the phone
   device_geofence_delete - delete a geofence by name or id
   device_geofence_toggle - enable or disable a geofence by name or id
+  device_macro_list      - list the phone's UI macros and smart watchers
+  device_macro_run       - run a saved UI macro by name or id
+  device_macro_delete    - delete a saved UI macro by name or id
+  device_watcher_toggle  - enable or disable a smart watcher by name or id
 
 Wire protocol (same as the Android app):
   * Pairing code  dc1:<topic>:<secret>  read from $DEVICE_CONTROL_PAIRING.
@@ -44,7 +48,7 @@ import urllib.request
 import uuid
 
 SERVER_NAME = "device-control"
-SERVER_VERSION = "1.1.0"
+SERVER_VERSION = "1.2.2"
 SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
 MQTT_HOST = "broker.emqx.io"
 MQTT_PORT = 8883
@@ -468,6 +472,7 @@ GEOFENCE_ACTIONS = {
     "volume": "volume", "set_volume": "volume",
     "notify": "notify", "notification": "notify", "show_notification": "notify",
     "grok": "grok", "send_to_grok": "grok", "webhook": "grok",
+    "macro": "macro", "run_macro": "macro", "ui_macro": "macro",
 }
 GEOFENCE_ERRORS = {
     "geofence_not_found": "No geofence with that name or id exists on the phone.",
@@ -475,7 +480,7 @@ GEOFENCE_ERRORS = {
     "lat_lon_required": "A new geofence needs lat and lon. Geocode the place/address first and pass the coordinates.",
     "bad_lat": "lat must be between -90 and 90.",
     "bad_lon": "lon must be between -180 and 180.",
-    "bad_action": "Unknown action. Use none, silent_on, silent_off, volume, notify or grok.",
+    "bad_action": "Unknown action. Use none, silent_on, silent_off, volume, notify, grok or macro.",
     "decrypt_failed": "The phone could not decrypt the request. Check the pairing code.",
     "unknown_cmd": "The phone does not support geofences yet. Install Android Widget v1.1.0 or newer.",
 }
@@ -486,7 +491,7 @@ def _geo_action(args, key):
         return None
     v = str(args.get(key)).strip().lower().replace("-", "_").replace(" ", "_")
     if v not in GEOFENCE_ACTIONS:
-        raise ToolError("'%s' must be one of: none, silent_on, silent_off, volume, notify or grok." % key)
+        raise ToolError("'%s' must be one of: none, silent_on, silent_off, volume, notify, grok or macro." % key)
     return GEOFENCE_ACTIONS[v]
 
 
@@ -576,9 +581,70 @@ def tool_device_geofence_toggle(args):
     return _geo_send("geofence_toggle", payload)
 
 
-_GEO_ACTION_SCHEMA = {"type": "string", "enum": ["none", "silent_on", "silent_off", "volume", "notify", "grok"]}
+# ---------------------------------------------------------------- UI macros & smart watchers (v1.2.0+)
+MACRO_ERRORS = {
+    "macro_not_found": "No UI macro with that name or id exists on the phone. Use device_macro_list to see saved macros.",
+    "watcher_not_found": "No smart watcher with that name or id exists on the phone. Use device_macro_list to see watchers.",
+    "accessibility_not_enabled": "The Android Widget Accessibility service is not running, so macros cannot tap. "
+                                 "Turn it on in Settings > Accessibility (after an app update, toggle it off and on once).",
+    "decrypt_failed": "The phone could not decrypt the request. Check the pairing code.",
+    "unknown_cmd": "The phone does not support UI macros yet. Install Android Widget v1.2.0 or newer.",
+}
+
+
+def _macro_target(args, kind):
+    out = {}
+    v = args.get("name_or_id")
+    if isinstance(v, str) and v.strip():
+        v = v.strip()
+        out["id" if v.startswith(("m_", "w_")) else "name"] = v
+    for k in ("id", "name"):
+        x = args.get(k)
+        if isinstance(x, str) and x.strip():
+            out[k] = x.strip()
+    if not out:
+        raise ToolError("Give the %s 'name_or_id' (its name, or its id from device_macro_list)." % kind)
+    return out
+
+
+def _macro_send(cmd, payload_obj=None):
+    ack = send_command(cmd, None if payload_obj is None else json.dumps(payload_obj))
+    res = {"command": cmd, "ok": ack["ok"]}
+    if ack["error"]:
+        res["error"] = MACRO_ERRORS.get(ack["error"], ack["error"])
+    if ack.get("data"):
+        try:
+            res.update(json.loads(decrypt_aes_gcm(ack["_secret"], base64.b64decode(ack["data"])).decode("utf-8")))
+        except ToolError:
+            raise
+        except Exception:
+            raise ToolError("The phone's macro reply could not be read.")
+    return res
+
+
+def tool_device_macro_list(args):
+    return _macro_send("macro_list")
+
+
+def tool_device_macro_run(args):
+    return _macro_send("macro_run", _macro_target(args, "macro"))
+
+
+def tool_device_macro_delete(args):
+    return _macro_send("macro_delete", _macro_target(args, "macro"))
+
+
+def tool_device_watcher_toggle(args):
+    payload = _macro_target(args, "watcher")
+    if "enabled" in args and args.get("enabled") is not None:
+        payload["enabled"] = _bool_arg(args, "enabled")
+    return _macro_send("watcher_toggle", payload)
+
+
+_GEO_ACTION_SCHEMA = {"type": "string", "enum": ["none", "silent_on", "silent_off", "volume", "notify", "grok", "macro"]}
 _GEO_ACTION_DESC = ("none, silent_on (ringer silent, never DND), silent_off (ringer normal), volume (value = percent 0-100), "
-                    "notify (value = notification text), grok (value = message/instruction sent to the user's webhook routine)")
+                    "notify (value = notification text), grok (value = message/instruction sent to the user's webhook routine), "
+                    "macro (value = name of a saved UI macro to run, v1.2.0+)")
 
 TOOLS = [
     {
@@ -684,12 +750,51 @@ TOOLS = [
         "annotations": {"title": "Enable or disable a geofence", "readOnlyHint": False, "destructiveHint": False,
                         "openWorldHint": True},
     },
+    {
+        "name": "device_macro_list",
+        "description": "List the UI macros (recorded app opens and clicks) and smart watchers saved on the paired "
+                       "Android phone, with their ids, step counts and enabled state.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "annotations": {"title": "List UI macros and watchers", "readOnlyHint": True, "openWorldHint": True},
+    },
+    {
+        "name": "device_macro_run",
+        "description": "Run a saved UI macro on the paired phone by name or id. The phone replays it locally.",
+        "inputSchema": {"type": "object", "properties": {
+            "name_or_id": {"type": "string", "description": "Macro name, or its id (starts with m_)"},
+            "name": {"type": "string"}, "id": {"type": "string"}},
+                        "additionalProperties": False},
+        "annotations": {"title": "Run a UI macro", "readOnlyHint": False, "destructiveHint": False, "openWorldHint": True},
+    },
+    {
+        "name": "device_macro_delete",
+        "description": "Delete a saved UI macro from the paired phone by name or id.",
+        "inputSchema": {"type": "object", "properties": {
+            "name_or_id": {"type": "string", "description": "Macro name, or its id (starts with m_)"},
+            "name": {"type": "string"}, "id": {"type": "string"}},
+                        "additionalProperties": False},
+        "annotations": {"title": "Delete a UI macro", "readOnlyHint": False, "destructiveHint": True, "openWorldHint": True},
+    },
+    {
+        "name": "device_watcher_toggle",
+        "description": "Enable or disable a smart watcher on the paired phone by name or id (omit enabled to flip it).",
+        "inputSchema": {"type": "object", "properties": {
+            "name_or_id": {"type": "string", "description": "Watcher name, or its id (starts with w_)"},
+            "name": {"type": "string"}, "id": {"type": "string"}, "enabled": {"type": "boolean"}},
+                        "additionalProperties": False},
+        "annotations": {"title": "Enable or disable a smart watcher", "readOnlyHint": False, "destructiveHint": False,
+                        "openWorldHint": True},
+    },
 ]
 HANDLERS = {
     "device_geofence_list": tool_device_geofence_list,
     "device_geofence_set": tool_device_geofence_set,
     "device_geofence_delete": tool_device_geofence_delete,
     "device_geofence_toggle": tool_device_geofence_toggle,
+    "device_macro_list": tool_device_macro_list,
+    "device_macro_run": tool_device_macro_run,
+    "device_macro_delete": tool_device_macro_delete,
+    "device_watcher_toggle": tool_device_watcher_toggle,
     "device_status": tool_device_status,
     "device_silent_mode": tool_device_silent_mode,
     "device_send_reply": tool_device_send_reply,
@@ -878,7 +983,8 @@ def self_test():
     names = [t["name"] for t in resp[3]["result"]["tools"]]
     assert names == ["device_status", "device_silent_mode", "device_send_reply", "device_fetch_screen",
                      "device_geofence_list", "device_geofence_set", "device_geofence_delete",
-                     "device_geofence_toggle"], names
+                     "device_geofence_toggle", "device_macro_list", "device_macro_run",
+                     "device_macro_delete", "device_watcher_toggle"], names
     r4 = resp[4]["result"]
     assert not r4["isError"], r4
     info = json.loads(r4["content"][0]["text"])
@@ -914,6 +1020,22 @@ def self_test():
     i2, raw2 = build_command(secret, "geofence_upsert", json.dumps({"name": "Home", "lat": 54.7, "lon": -6.2}))
     assert json.loads(decrypt_aes_gcm(secret, base64.b64decode(json.loads(raw2)["payload"])).decode())["name"] == "Home"
     ok("geofence tools listed, argument validation, encrypted + signed geofence payload/reply data")
+
+    # 6c. UI macro / watcher tools (v1.2.2): argument handling offline, encrypted payload round-trip
+    assert _macro_target({"name_or_id": "Morning routine"}, "macro") == {"name": "Morning routine"}
+    assert _macro_target({"name_or_id": "m_1234"}, "macro") == {"id": "m_1234"}
+    assert _macro_target({"name": "Shop", "id": "w_9"}, "watcher") == {"id": "w_9", "name": "Shop"}
+    for bad_args, tool in (({}, "device_macro_run"), ({"name_or_id": "  "}, "device_macro_delete"),
+                           ({}, "device_watcher_toggle")):
+        try:
+            HANDLERS[tool](bad_args)
+            raise AssertionError("bad macro args accepted: %r" % (bad_args,))
+        except ToolError:
+            pass
+    assert _geo_action({"enter_action": "Run Macro"}, "enter_action") == "macro"
+    i3, raw3 = build_command(secret, "watcher_toggle", json.dumps({"name": "W", "enabled": False}))
+    assert json.loads(decrypt_aes_gcm(secret, base64.b64decode(json.loads(raw3)["payload"])).decode())["enabled"] is False
+    ok("UI macro / watcher tools listed, name_or_id handling, argument validation, encrypted macro payload")
 
     # 7. Missing pairing gives a helpful error without leaking anything
     env2 = dict(os.environ)

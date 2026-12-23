@@ -1,6 +1,6 @@
 ---
 name: device-control
-description: Set up and use Android Widget, which links the user's Android phone to their Grok Bot. Use when the user installs the Android Widget plugin, asks to pair or connect their Android phone, asks about silent mode, phone status or geofences (location triggers), or when an "Android Widget Snap & Ask" webhook routine needs to decrypt a screenshot and reply to the phone overlay.
+description: Set up and use Android Widget, which links the user's Android phone to their Grok Bot. Use when the user installs the Android Widget plugin, asks to pair or connect their Android phone, asks about silent mode, phone status, geofences (location triggers) or UI macros and smart watchers, or when an "Android Widget Snap & Ask" webhook routine needs to decrypt a screenshot and reply to the phone overlay.
 ---
 
 # Android Widget
@@ -23,6 +23,10 @@ No separate bot template is needed. This plugin includes both the connector tool
 | `device_geofence_set` | Creates or updates a named geofence: `name`, `lat`, `lon`, `radius_meters` (100-2000, default 150), `enter_action`/`enter_value`, `leave_action`/`leave_value`, `enabled`. |
 | `device_geofence_delete` | Deletes a geofence by `name` or `id`. |
 | `device_geofence_toggle` | Enables or disables a geofence by `name` or `id` (`enabled` optional). |
+| `device_macro_list` | Lists the UI macros and smart watchers saved on the phone (ids, step counts, enabled state). |
+| `device_macro_run` | Runs a saved UI macro by `name_or_id` (or `name` / `id`). The phone replays it locally. |
+| `device_macro_delete` | Deletes a saved UI macro by `name_or_id` (or `name` / `id`). |
+| `device_watcher_toggle` | Enables or disables a smart watcher by `name_or_id` (or `name` / `id`); `enabled` optional. |
 | `device_fetch_screen` | Downloads and decrypts a Snap & Ask screenshot (`attachment_url`, `q_enc`, optional `output_path`) and returns the saved JPEG path plus the decrypted question. |
 
 All tools read the pairing code from the `DEVICE_CONTROL_PAIRING` secret. Never print, repeat or write the pairing code or its secret part in chat, logs or files.
@@ -30,10 +34,10 @@ All tools read the pairing code from the `DEVICE_CONTROL_PAIRING` secret. Never 
 ## First-time setup (3 steps)
 
 **Step 1: Install the Android app.**
-Ask the user to download `android-widget-v1.1.0.apk` on their Android 11+ phone from
+Ask the user to download `android-widget-v1.2.2.apk` on their Android 11+ phone from
 https://github.com/serenejay/Device-control-homepage/releases/latest and install it.
 Because it is installed outside the Play Store, Android may show a "Restricted settings" notice when they turn on Accessibility. The app explains how to allow it (App info → ⋮ → Allow restricted settings).
-Then the user completes the app's setup checklist: start the bridge, allow the overlay, and turn on the Android Widget Accessibility service (used only to take one screenshot when they tap Send).
+Then the user completes the app's setup checklist: start the bridge, allow the overlay, and turn on the Android Widget Accessibility service (used to take one screenshot when they tap Send, and for UI macros and smart watchers). After updating the app, toggle it off and on once so Android enables UI reading and taps.
 
 **Step 2: Save the pairing code.**
 The app shows a pairing code that looks like `dc1:<topic>:<secret>`. Ask the user to save it as the secret **`DEVICE_CONTROL_PAIRING`** in **Settings → Vault**. Don't ask them to paste it into chat. If a tool says the pairing code is missing or malformed, point them back to this step.
@@ -71,15 +75,24 @@ If decryption fails, reply on the phone with device_send_reply saying the pairin
 The user can say things like "Set up a trigger at Antrim Tesco: silent when I arrive, normal when I leave" or "When I get home, notify me to take the bins out".
 
 1. Work out the place. If the user gives an address or place name, find its coordinates first (PlacesSearch, OpenStreetMap Nominatim, or web search). If it is ambiguous, ask which one. For "home" or another personal place, ask the user for the address or nearest landmark if you don't know it.
-2. Confirm the On Enter / On Leave actions if the user didn't say. Actions: `none`, `silent_on` (ringer silent, never Do Not Disturb), `silent_off` (ringer normal), `volume` (value = percent 0-100), `notify` (value = notification text; runs on the phone, no bot usage), `grok` (value = message/instruction; the phone sends a signed webhook with type "geofence", event "enter" or "leave", name and prompt to the user's routine, which uses Grok usage).
+2. Confirm the On Enter / On Leave actions if the user didn't say. Actions: `none`, `silent_on` (ringer silent, never Do Not Disturb), `silent_off` (ringer normal), `volume` (value = percent 0-100), `notify` (value = notification text; runs on the phone, no bot usage), `grok` (value = message/instruction; the phone sends a signed webhook with type "geofence", event "enter" or "leave", name and prompt to the user's routine, which uses Grok usage), `macro` (value = name of a saved UI macro; runs locally on the phone, app v1.2.0+).
 3. Call `device_geofence_set` with `name`, `lat`, `lon`, and the actions. Default radius 150 m unless the user wants another (100-2000 m).
 4. Tell the user what was saved, and that they can adjust the pin, radius and actions on the map in **Android Widget > Geofences**, where **Test Enter / Test Leave** try the actions straight away.
 5. If the reply says locationPermissionOk is false, ask the user to open Android Widget > Geofences and allow Location, then "Allow all the time", so triggers work with the screen off.
 
 Use `device_geofence_list`, `device_geofence_toggle` and `device_geofence_delete` to review, pause or remove geofences. Only change geofences the user asked about.
 
+## UI Clicking Macros and Smart Watchers (app v1.2.0+)
+
+- **Record:** the user opens **Android Widget > Macros**, taps **+ Record Macro**, taps the recording notification to start, opens apps and clicks buttons, then taps **Stop & Save**. The notification panel, Quick Settings, keyboards and system screens are not recorded. Macros are recorded only on the phone; there is no chat tool to record them.
+- **Replay:** from the Macros list, a pinned **home-screen shortcut**, a Geofence with the **Run Macro** action, or from chat with `device_macro_run`. Replays run entirely on the phone with no Grok usage.
+- **List / remove:** `device_macro_list` shows saved macros and watchers; `device_macro_delete` removes a macro the user asked to delete.
+- **Smart Watchers:** optional on-device watchers that react when chosen text or buttons appear in an app the user picks. Turn them on or off with `device_watcher_toggle`.
+- If a reply says Accessibility is not running, ask the user to turn on the Android Widget Accessibility service (toggle off and on once after an update).
+
 ## Privacy and safety
 
+- Recorded UI macros and smart watchers are stored and run only on the phone; UI reading for them stays on the device.
 - Geofence locations are stored only on the phone; nothing from geofences is uploaded unless the user configures a Send to Grok action.
 - Screenshots are taken only when the user taps **Send** on the phone. There is no background capture or monitoring.
 - Screenshots, questions and replies are encrypted with AES-256-GCM using the user's own pairing secret.
