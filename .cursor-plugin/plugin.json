@@ -1,0 +1,25 @@
+{
+  "name": "device-control",
+  "version": "1.0.0",
+  "description": "Connect your Android phone to your Grok Bot with the Device Control app: check phone status, switch silent mode, and ask questions about what is on your screen (Snap & Ask) with answers shown in a chat card on the phone.",
+  "author": {
+    "name": "Serenejay",
+    "url": "https://github.com/serenejay"
+  },
+  "homepage": "https://github.com/serenejay/Device-control-homepage",
+  "repository": "https://github.com/serenejay/Device-control-homepage",
+  "license": "MIT",
+  "keywords": [
+    "device control",
+    "android",
+    "phone",
+    "silent mode",
+    "screenshot",
+    "snap and ask",
+    "assistant"
+  ],
+  "logo": "assets/logo-512.png",
+  "privacyPolicy": "https://github.com/serenejay/Device-control-homepage/blob/main/PRIVACY.md",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

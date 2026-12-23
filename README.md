@@ -45,6 +45,12 @@ Device Control is a tiny native Android app (~149 KB) that puts a translucent as
 
 v1.0.0 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
 
+## Grok Bot Plugin
+
+This repository also serves as the installable **Grok Bot MCP plugin** for Device Control: the local MCP server [`server.py`](server.py) (manifests [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json) and [`mcp.json`](mcp.json)) plus the bundled setup skill [`skills/device-control/SKILL.md`](skills/device-control/SKILL.md). No separate bot template is needed. Reviewers: see [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md). Test offline with `python3 server.py --self-test` (needs `pip install cryptography`).
+
+The connector plugin files are MIT licensed (see [`LICENSE`](LICENSE)). The Device Control Android app, homepage content and logo remain proprietary; see [`COPYRIGHT.md`](COPYRIGHT.md).
+
 ## Copyright
 
 © 2026 Elliott Whiteside (Serenejay). All Rights Reserved.
