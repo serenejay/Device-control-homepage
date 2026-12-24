@@ -5,7 +5,7 @@
 **Use your Grok Bot anywhere on Android — What's on your screen over any app / game, check phone status, toggle silent mode, (WIP device control)...**
 
 🌐 **Live showcase:** https://serenejay.github.io/Device-control-homepage/
-📦 **APK (v1.4.4, universal release):** [android-widget-v1.4.4.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.4.4/android-widget-v1.4.4.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.4.4)
+📦 **APK (v1.4.5, universal release):** [android-widget-v1.4.5.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.4.5/android-widget-v1.4.5.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.4.5)
 🔒 **Privacy Policy:** [privacy.html](https://serenejay.github.io/Device-control-homepage/privacy.html) · [PRIVACY.md](PRIVACY.md)
 
 Android Widget is a tiny native Android app (~234 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Android Widget** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
@@ -31,7 +31,7 @@ Android Widget is a tiny native Android app (~234 KB) that puts a translucent as
 
 ## Features
 
-- 🎨 **Light & Dark themes (v1.4.4)** — separate **App Theme** and **Widget UI Theme** settings (**Auto**, **Light** or **Dark**), plus a 1-tap sun / moon button on the floating chat card; Auto follows your phone's light/dark setting.
+- 🎨 **Light & Dark themes (v1.4.5)** — separate **App Theme** and **Widget UI Theme** settings (**Auto**, **Light** or **Dark**), plus a 1-tap sun / moon button on the floating chat card; Auto follows your phone's light/dark setting.
 - ♾️ **Unrestricted battery check (v1.4.0)** — the setup checklist shows a green ✓ when Android won't pause the background listener and opens the standard battery settings in one tap.
 - 🪶 **~234 KB native Android app** — zero bloat, no heavy frameworks, installs in seconds.
 - ⬇️ **Zero-clutter Quick Settings tile** — launch the chat from the swipe-down panel; closing the card leaves nothing on screen. An optional floating bot bubble is available as a switch.
@@ -45,17 +45,17 @@ Android Widget is a tiny native Android app (~234 KB) that puts a translucent as
 - 👀 **Smart Watchers (optional)** — on-device watchers that react when chosen text or buttons appear in an app you pick, and run a local action for you.
 - 🔗 **Resizable overlay, clickable links & long-press copy** — drag the bottom-right grip to resize the chat card live, tap links straight into your browser, and long-press any reply to copy.
 
-## Download v1.4.4 (universal release)
+## Download v1.4.5 (universal release)
 
 | | |
 |---|---|
-| **File** | [android-widget-v1.4.4.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.4.4/android-widget-v1.4.4.apk) |
-| **Version** | v1.4.4 (universal release) |
-| **Size** | 238,497 bytes (~233 KB) |
-| **SHA-256** | `0ef00a3e522684a9c1e54bd6b9be49cfbf8705618911a64d51eb6d8d6d707585` |
+| **File** | [android-widget-v1.4.5.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.4.5/android-widget-v1.4.5.apk) |
+| **Version** | v1.4.5 (universal release) |
+| **Size** | 238,500 bytes (~233 KB) |
+| **SHA-256** | `b95b7df3dd1ef1905decf5ab57ebc2c804150c16bc79ad8c1f56e03f68a4c81f` |
 | **Requires** | Android 8.0+ · Android 11+ recommended for silent on-demand screen context |
 
-v1.4.4 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
+v1.4.5 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
 
 ## What's new in v1.1.0: Geofences (Location Macros)
 
@@ -63,6 +63,13 @@ v1.4.4 is the universal release: it contains no built-in endpoint. Each user pas
 - **Test Enter / Test Leave** buttons try the actions straight away.
 - Set up from chat too: ask your Grok Bot "set up a trigger at Antrim Tesco..." and it creates the geofence on your phone; adjust it on the map in the app.
 - Location permission is optional and only requested when you use Geofences. Saved places stay on your phone.
+
+## What's new in v1.4.5: Widget Light mode fix
+
+- **Fixed the floating chat card turning black when Widget UI Theme was set to Light on Android 17.** The floating card and bubble are drawn by a background service, which doesn't carry the app's theme, so Android 17's Force Dark still inverted the Light colours there even though the app screens were fixed in v1.4.4.
+- The floating card, bubble and highlight overlay are now created with the app's theme (Force Dark off), so **Widget UI Theme → Light** shows the real frosted light glass with dark text.
+- Crisper Light look for the widget: brighter frosted glass, and a blue **Send** button with white text.
+- No new permissions. Upgrades cleanly over v1.4.4.
 
 ## What's new in v1.4.4: Light mode fix & separate Widget UI Theme
 
