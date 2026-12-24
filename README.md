@@ -31,14 +31,13 @@ Android Widget is a tiny native Android app (~234 KB) that puts a translucent as
 
 ## Features
 
-- 🎨 **Light & Dark themes (v1.4.5)** — separate **App Theme** and **Widget UI Theme** settings (**Auto**, **Light** or **Dark**), plus a 1-tap sun / moon button on the floating chat card; Auto follows your phone's light/dark setting.
-- ♾️ **Unrestricted battery check (v1.4.0)** — the setup checklist shows a green ✓ when Android won't pause the background listener and opens the standard battery settings in one tap.
+- 🎨 **Instant Light & Dark themes (v1.4.5)** — independent **App Theme** and **Widget UI Theme** settings (**Auto**, **Light** or **Dark**, both saved in backups) switch instantly across every app screen and the floating overlay and bubble. A 1-tap **☀ / ☾** button on the floating chat card's top bar flips the widget between frosted Light glass and Dark glass anytime, without leaving what you're doing. Auto follows your phone's light/dark setting.
 - 🪶 **~234 KB native Android app** — zero bloat, no heavy frameworks, installs in seconds.
 - ⬇️ **Zero-clutter Quick Settings tile** — launch the chat from the swipe-down panel; closing the card leaves nothing on screen. An optional floating bot bubble is available as a switch.
 - 🤫 **Silent on-demand screen awareness** — screen context is captured only when you ask, never in the background.
 - 🔐 **End-to-end encrypted bridge** — screen context and questions travel over an end-to-end encrypted bridge secured by your device's private pairing; replies return straight to the overlay.
 - 💬 **Multi-turn conversational overlay** — translucent, scrollable chat that keeps recent context, with proactive visual understanding and live web research when needed.
-- ✅ **Guided setup & remote controls** — a 6-step setup checklist (including your own Webhook URL) lights up with green ✓ marks as each stage is completed, plus remote device controls such as silent mode.
+- ✅ **Guided setup with green checkmarks** — the app guides you through setup step by step, lighting up a live green ✓ as each stage is completed, so nothing gets missed: notifications, pairing, your own Webhook URL, Silent Snap (Accessibility), overlay permission, **Unrestricted battery** (so Android won't pause the background listener — one tap opens the standard battery settings, handy on Samsung, Oppo and Xiaomi phones) and bridge readiness. Remote device controls such as silent mode are built in.
 - 🎯 **Highlight & Ask (Lens-style crop)** — tap the crop icon and drag a box over any part of your screen (no blur or dimming) so your assistant focuses on just that area.
 - 📍 **Geofences (Location Macros)** — drop a pin on an interactive OpenStreetMap map, adjust the circular radius (100–2000 m), and run On Enter / On Leave actions (Silent, Volume, Notification, Send to Grok, or Run Macro) — set up visually in the app or from Grok Bot chat.
 - 🖱️ **UI Clicking Macros** — record a series of app opens and UI clicks by demonstration, then replay them with one tap from a home-screen shortcut, a Geofence (*Run Macro*), or Grok Bot chat. Replays run 100% locally on your phone, with zero AI usage.
