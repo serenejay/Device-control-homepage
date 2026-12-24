@@ -2,7 +2,7 @@
   "name": "device-control",
   "displayName": "Android Widget",
   "title": "Android Widget",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "Use your Grok Bot over any Android app — Snap & Highlight screen, built-in voice mic, recorded UI tap macros, geofence & Wi-Fi/charging/battery triggers, share-sheet & clipboard bridge, light/dark overlay themes, and silent mode control.",
   "author": {
     "name": "Serenejay",
