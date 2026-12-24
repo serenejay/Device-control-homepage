@@ -5,10 +5,10 @@
 **Use your Grok Bot anywhere on Android — What's on your screen over any app / game, check phone status, toggle silent mode, (WIP device control)...**
 
 🌐 **Live showcase:** https://serenejay.github.io/Device-control-homepage/
-📦 **APK (v1.3.1, universal release):** [android-widget-v1.3.1.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.3.1/android-widget-v1.3.1.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.3.1)
+📦 **APK (v1.4.0, universal release):** [android-widget-v1.4.0.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.4.0/android-widget-v1.4.0.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.4.0)
 🔒 **Privacy Policy:** [privacy.html](https://serenejay.github.io/Device-control-homepage/privacy.html) · [PRIVACY.md](PRIVACY.md)
 
-Android Widget is a tiny native Android app (~225 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Android Widget** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
+Android Widget is a tiny native Android app (~234 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Android Widget** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
 
 <p align="center">
   <img src="assets/hero-overlay.png" alt="Translucent multi-turn assistant chat overlay over an app" width="210">
@@ -31,7 +31,9 @@ Android Widget is a tiny native Android app (~225 KB) that puts a translucent as
 
 ## Features
 
-- 🪶 **~225 KB native Android app** — zero bloat, no heavy frameworks, installs in seconds.
+- 🏠 **Home-screen widget (v1.4.0)** — a native Android home-screen widget with your assistant's last reply and 1-tap **Ask**, **Mic** and **Bubble** buttons; no timed refreshes, so no background battery use.
+- ♾️ **Unrestricted battery check (v1.4.0)** — the setup checklist shows a green ✓ when Android won't pause the background listener and opens the standard battery settings in one tap.
+- 🪶 **~234 KB native Android app** — zero bloat, no heavy frameworks, installs in seconds.
 - ⬇️ **Zero-clutter Quick Settings tile** — launch the chat from the swipe-down panel; closing the card leaves nothing on screen. An optional floating bot bubble is available as a switch.
 - 🤫 **Silent on-demand screen awareness** — screen context is captured only when you ask, never in the background.
 - 🔐 **End-to-end encrypted bridge** — screen context and questions travel over an end-to-end encrypted bridge secured by your device's private pairing; replies return straight to the overlay.
@@ -43,17 +45,17 @@ Android Widget is a tiny native Android app (~225 KB) that puts a translucent as
 - 👀 **Smart Watchers (optional)** — on-device watchers that react when chosen text or buttons appear in an app you pick, and run a local action for you.
 - 🔗 **Resizable overlay, clickable links & long-press copy** — drag the bottom-right grip to resize the chat card live, tap links straight into your browser, and long-press any reply to copy.
 
-## Download v1.3.1 (universal release)
+## Download v1.4.0 (universal release)
 
 | | |
 |---|---|
-| **File** | [android-widget-v1.3.1.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.3.1/android-widget-v1.3.1.apk) |
-| **Version** | v1.3.1 (universal release) |
-| **Size** | 230,305 bytes (~225 KB) |
-| **SHA-256** | `22891b5d006c4af16edefba068b6c1196f904998ab921ff59d3330d99f96b794` |
+| **File** | [android-widget-v1.4.0.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.4.0/android-widget-v1.4.0.apk) |
+| **Version** | v1.4.0 (universal release) |
+| **Size** | 239,126 bytes (~234 KB) |
+| **SHA-256** | `c29742a51f7e25a1e415643c0763d5ccf6ac13bd25944615c6e1702407565283` |
 | **Requires** | Android 8.0+ · Android 11+ recommended for silent on-demand screen context |
 
-v1.3.1 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
+v1.4.0 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
 
 ## What's new in v1.1.0: Geofences (Location Macros)
 
@@ -61,6 +63,13 @@ v1.3.1 is the universal release: it contains no built-in endpoint. Each user pas
 - **Test Enter / Test Leave** buttons try the actions straight away.
 - Set up from chat too: ask your Grok Bot "set up a trigger at Antrim Tesco..." and it creates the geofence on your phone; adjust it on the map in the app.
 - Location permission is optional and only requested when you use Geofences. Saved places stay on your phone.
+
+## What's new in v1.4.0: Home-screen widget & Unrestricted battery check
+
+- **Native home-screen widget:** long-press your home screen, choose **Widgets**, and add **Android Widget**. The dark glass card shows your assistant's last reply with three 1-tap buttons: **Ask** (opens the glass chat card), **Mic** (opens the chat card and starts voice input) and **Bubble** (turns the floating bubble on or off).
+- **Zero background polling:** the widget never refreshes on a timer. It only redraws when a new reply arrives, when the bubble is toggled, or when you add or resize it.
+- **Unrestricted battery:** the setup checklist's battery step is now **Unrestricted battery**, with a green ✓ when Android won't pause the background listener. Tapping it opens Android's standard battery-optimisation list, which helps Samsung, Oppo and Xiaomi phones keep the listener and triggers alive.
+- No new permissions. The v1.3.1 location/battery fix is unchanged. Upgrades cleanly over v1.3.1.
 
 ## What's new in v1.3.1: Location & battery fix
 
