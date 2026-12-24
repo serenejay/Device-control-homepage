@@ -34,7 +34,7 @@ All tools read the pairing code from the `DEVICE_CONTROL_PAIRING` secret. Never 
 ## First-time setup (3 steps)
 
 **Step 1: Install the Android app.**
-Ask the user to download `android-widget-v1.4.2.apk` on their Android 11+ phone from
+Ask the user to download `android-widget-v1.4.3.apk` on their Android 11+ phone from
 https://github.com/serenejay/Device-control-homepage/releases/latest and install it.
 Because it is installed outside the Play Store, Android may show a "Restricted settings" notice when they turn on Accessibility. The app explains how to allow it (App info → ⋮ → Allow restricted settings).
 Then the user completes the app's setup checklist: start the bridge, allow the overlay, and turn on the Android Widget Accessibility service (used to take one screenshot when they tap Send, and for UI macros and smart watchers). After updating the app, toggle it off and on once so Android enables UI reading and taps.
