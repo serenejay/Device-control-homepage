@@ -52,7 +52,7 @@ import urllib.request
 import uuid
 
 SERVER_NAME = "device-control"
-SERVER_VERSION = "1.4.1"
+SERVER_VERSION = "1.4.2"
 SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
 MQTT_HOST = "broker.emqx.io"
 MQTT_PORT = 8883
@@ -1154,7 +1154,7 @@ def self_test():
     ok("UI macro / watcher tools listed, name_or_id handling, argument validation, encrypted macro payload")
 
     # 6d. Clipboard / device trigger tools (v1.3.0): listed, argument validation offline, encrypted payload round-trip
-    assert SERVER_VERSION == "1.4.1"
+    assert SERVER_VERSION == "1.4.2"
     for t in ("device_clipboard_set", "device_trigger_list", "device_trigger_toggle", "device_trigger_delete"):
         assert t in HANDLERS and any(x["name"] == t for x in TOOLS), t
     assert _trigger_target({"name_or_id": "Bedtime silent"}) == {"name": "Bedtime silent"}
