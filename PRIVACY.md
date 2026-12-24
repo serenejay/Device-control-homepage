@@ -26,7 +26,7 @@ Android Widget is an Android app made by Elliott Whiteside (Serenejay). This pol
 | Microphone (optional, v1.3.0) | Used only when you tap the **Mic** button in the chat card to speak your question. Speech is turned into text by Android's built-in speech recognition service; Android Widget does not record or store audio. The permission is requested only the first time you tap Mic. |
 | Shared text and images (v1.3.0) | When you share a link, text or image to **Ask Android Widget**, it is placed in the chat card. A shared image is sent to your paired assistant only when you tap Send. |
 | Clipboard (v1.3.0) | The app writes to your clipboard only when you tap **Copy** on a reply (or long-press it), or when your paired assistant sends a signed copy-to-clipboard command. It never reads your clipboard. |
-| Wi-Fi state and battery (v1.3.0) | Used only for optional **Device Triggers**. The app notices Wi-Fi connect/disconnect, charger plug/unplug and battery level on your phone to run your saved rules. Nothing is uploaded unless a rule uses Ping Grok. |
+| Wi-Fi state and battery (v1.3.0) | Used only for optional **Device Triggers**. The app notices Wi-Fi connect/disconnect, charger plug/unplug and battery level on your phone to run your saved rules. Nothing is uploaded unless a rule uses Ping Grok. Since v1.3.1, Wi-Fi Device Triggers read the Wi-Fi network name only when an enabled rule filters by network name, and only once when Wi-Fi connects or disconnects. |
 | Backup files (v1.3.0) | **Export Backup** writes your settings to a file you choose, and **Import Backup** reads a file you choose, through Android's file picker. Backups include your pairing secret and Webhook URL, so keep them private. |
 
 ## Geofences (optional)

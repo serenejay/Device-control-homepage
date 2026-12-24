@@ -5,7 +5,7 @@
 **Use your Grok Bot anywhere on Android — What's on your screen over any app / game, check phone status, toggle silent mode, (WIP device control)...**
 
 🌐 **Live showcase:** https://serenejay.github.io/Device-control-homepage/
-📦 **APK (v1.3.0, universal release):** [android-widget-v1.3.0.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.3.0/android-widget-v1.3.0.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.3.0)
+📦 **APK (v1.3.1, universal release):** [android-widget-v1.3.1.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.3.1/android-widget-v1.3.1.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.3.1)
 🔒 **Privacy Policy:** [privacy.html](https://serenejay.github.io/Device-control-homepage/privacy.html) · [PRIVACY.md](PRIVACY.md)
 
 Android Widget is a tiny native Android app (~225 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Android Widget** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
@@ -43,17 +43,17 @@ Android Widget is a tiny native Android app (~225 KB) that puts a translucent as
 - 👀 **Smart Watchers (optional)** — on-device watchers that react when chosen text or buttons appear in an app you pick, and run a local action for you.
 - 🔗 **Resizable overlay, clickable links & long-press copy** — drag the bottom-right grip to resize the chat card live, tap links straight into your browser, and long-press any reply to copy.
 
-## Download v1.3.0 (universal release)
+## Download v1.3.1 (universal release)
 
 | | |
 |---|---|
-| **File** | [android-widget-v1.3.0.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.3.0/android-widget-v1.3.0.apk) |
-| **Version** | v1.3.0 (universal release) |
-| **Size** | 230,306 bytes (~225 KB) |
-| **SHA-256** | `a2918e60a23fd5b60bf68a46af37d99c23a01d13cfb197d11b85298594bb1543` |
+| **File** | [android-widget-v1.3.1.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.3.1/android-widget-v1.3.1.apk) |
+| **Version** | v1.3.1 (universal release) |
+| **Size** | 230,305 bytes (~225 KB) |
+| **SHA-256** | `22891b5d006c4af16edefba068b6c1196f904998ab921ff59d3330d99f96b794` |
 | **Requires** | Android 8.0+ · Android 11+ recommended for silent on-demand screen context |
 
-v1.3.0 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
+v1.3.1 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
 
 ## What's new in v1.1.0: Geofences (Location Macros)
 
@@ -61,6 +61,13 @@ v1.3.0 is the universal release: it contains no built-in endpoint. Each user pas
 - **Test Enter / Test Leave** buttons try the actions straight away.
 - Set up from chat too: ask your Grok Bot "set up a trigger at Antrim Tesco..." and it creates the geofence on your phone; adjust it on the map in the app.
 - Location permission is optional and only requested when you use Geofences. Saved places stay on your phone.
+
+## What's new in v1.3.1: Location & battery fix
+
+- **Fixed the constant location indicator and battery drain** some phones showed after v1.3.0. The Device Triggers monitor was re-reading the Wi-Fi network name (SSID) every time Wi-Fi signal details changed, and on Android 10+ reading the SSID counts as a location access, so Android kept showing the location indicator for Android Widget.
+- The app now watches only real Wi-Fi connect/disconnect events, and reads the network name **only** when an enabled Wi-Fi trigger actually filters by network name, and only once per connect. Wi-Fi triggers without a network name never touch location-sensitive Wi-Fi info.
+- The Geofences map's one-shot "locate me" request is now cancelled as soon as you leave the screen.
+- Geofences still use Android's built-in proximity alerts, only while at least one geofence is enabled. No new permissions.
 
 ## What's new in v1.3.0
 
