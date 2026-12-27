@@ -25,7 +25,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0
 .navlinks{display:flex;gap:22px;font-size:15px}
 .navlinks a{color:var(--muted);text-decoration:none}
 .navlinks a:hover{color:var(--text)}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 0 72px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:40px 0 24px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#BAE6FD;font-size:13px;font-weight:600;letter-spacing:.02em}
 h1{font-size:clamp(40px,6vw,68px);line-height:1.05;margin:18px 0 16px;letter-spacing:-.02em}
 .tag{font-size:clamp(18px,2.2vw,22px);color:#CBD5E1;max-width:560px;margin:0 0 30px}
@@ -49,7 +49,9 @@ h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 10px;letter-spacing:-.015em}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .feat{padding:26px}
 .feat .ic{font-size:26px;margin-bottom:12px}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+#gallery{padding-top:24px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.gallery .shot img{max-width:320px;margin:0 auto}
 .shot{margin:0}
 .shot figcaption{color:var(--muted);font-size:15px;text-align:center;margin-top:14px}
 .shot figcaption b{color:var(--text);display:block;font-size:16px}
@@ -63,15 +65,14 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;word
 footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0 44px;color:var(--muted);font-size:14px;text-align:center}
 footer p{margin:6px 0}
 @media (max-width:1080px) and (min-width:881px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery .shot img{max-width:380px;margin:0 auto}}
-.demo-wrap{padding:20px;max-width:920px;margin:0 auto}.demo-wrap video{width:100%;height:auto;display:block;border-radius:16px;background:#060B17;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-@media (max-width:880px){.hero,.dl{grid-template-columns:1fr}.hero{padding-top:24px}.steps,.features,.gallery{grid-template-columns:1fr}.privacy{grid-template-columns:1fr}.navlinks{display:none}.gallery .shot img{max-width:420px;margin:0 auto}}
+@media (max-width:880px){.hero,.dl{grid-template-columns:1fr}.hero{padding-top:24px}.steps,.features,.gallery{grid-template-columns:1fr}.privacy{grid-template-columns:1fr}.navlinks{display:none}.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:12px}.gallery .shot{flex:0 0 78%;scroll-snap-align:center}.gallery .shot img{max-width:420px;margin:0 auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav>
  <a class="brand" href="#"><img src="assets/logo-512.png" alt="Android Widget logo" width="36" height="36" style="border-radius:9px">Android Widget</a>
- <div class="navlinks"><a href="#how">How it works</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#download">Download</a><a href="privacy.html">Privacy</a></div>
+ <div class="navlinks"><a href="#gallery">Gallery</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#download">Download</a><a href="privacy.html">Privacy</a></div>
 </nav>
 
 <header class="hero">
@@ -87,6 +88,19 @@ footer p{margin:6px 0}
  </div>
  <div class="heroimg"><img src="assets/hero-overlay.png" alt="The translucent assistant chat overlay floating over a social media post, showing a multi-turn conversation" width="1080" height="1920"></div>
 </header>
+
+<section id="gallery">
+ <h2>Gallery</h2>
+ <p class="lead">Illustrative mockups of the app experience.</p>
+ <div class="gallery">
+  <figure class="shot"><img src="assets/automations-list.png" alt="Android Widget Automations list with triggers, actions, constraints, watchers and recorded tap macros" width="1080" height="1920"><figcaption><b>Automations</b>Rules with Triggers, Actions and Constraints, plus watchers and recorded tap macros.</figcaption></figure>
+  <figure class="shot"><img src="assets/automation-editor.png" alt="Android Widget automation editor with Triggers, ordered Actions and Constraints" width="1080" height="1920"><figcaption><b>Automation editor</b>Any trigger starts the rule, actions run in order, and constraints are optional.</figcaption></figure>
+  <figure class="shot"><img src="assets/geofence-locations.png" alt="Android Widget Set Geo-fence locations screen with saved places Home, Work and Gym" width="1080" height="1920"><figcaption><b>Set Geo-fence locations</b>Save places such as Home or Work, then use enter or leave in Automations.</figcaption></figure>
+  <figure class="shot"><img src="assets/hero-overlay.png" alt="Translucent multi-turn assistant chat overlay over an app" loading="lazy" width="1080" height="1920"><figcaption><b>Translucent assistant chat</b>Multi-turn conversation over any app, with the screen behind kept sharp.</figcaption></figure>
+  <figure class="shot"><img src="assets/quick-settings-tile.png" alt="Android Quick Settings panel with the Android Widget tile highlighted" loading="lazy" width="1080" height="1920"><figcaption><b>Quick Settings tile</b>One swipe and one tap to open the chat — no floating bubble needed.</figcaption></figure>
+  <figure class="shot"><img src="assets/setup-checklist.png" alt="Android Widget main screen with the six-step green checkmark setup checklist, plus Automations and Set Geo-fence locations" loading="lazy" width="1080" height="1920"><figcaption><b>Guided setup</b>Green ✓ checkmarks show each completed setup step.</figcaption></figure>
+ </div>
+</section>
 
 <section id="how">
  <h2>How it works</h2>
@@ -118,19 +132,6 @@ footer p{margin:6px 0}
   <div class="feat glass"><div class="ic">🔋</div><h3>Automations</h3><p>One screen for rules, laid out as <b>Triggers</b>, ordered <b>Actions</b> and optional <b>Constraints</b>. Any trigger can start a rule: time of day, a repeating interval, a named countdown finishing, Wi-Fi, charger, battery, or entering or leaving a saved place. Actions run in order and can include <b>Set Clock Alarm</b>, <b>Start Clock Timer</b>, <b>Wait</b>, named countdowns, silent mode, volume, notifications, Send to Grok, Open App and UI Click. Constraints can limit a rule by time window, days of the week, charging, battery or screen state. Watchers and recorded tap macros are listed on the same screen. Older Wi-Fi, charger, battery and geofence rules move into Automations.</p></div>
   <div class="feat glass"><div class="ic">🎨</div><h3>Light &amp; Dark themes</h3><p>Independent <b>App Theme</b> and <b>Widget UI Theme</b> settings (<b>Auto</b>, <b>Light</b> or <b>Dark</b>, both saved in backups) switch instantly across every app screen and the floating overlay and bubble. A 1-tap <b>☀ / ☾</b> button on the floating chat card's top bar flips the widget between frosted Light glass and Dark glass anytime, without leaving what you're doing. <b>Auto</b> follows your phone's light or dark setting.</p></div>
   <div class="feat glass"><div class="ic">🔗</div><h3>Resizable card, clickable links &amp; copy</h3><p>Drag the bottom-right corner grip to resize the overlay live (default size as minimum), tap links straight into your browser, and long-press any reply to copy.</p></div>
- </div>
-</section>
-
-<section id="gallery">
- <h2>Gallery</h2>
- <p class="lead">Illustrative mockups of the app experience.</p>
- <div class="gallery">
-  <figure class="shot"><img src="assets/hero-overlay.png" alt="Translucent multi-turn assistant chat overlay over an app" loading="lazy" width="1080" height="1920"><figcaption><b>Translucent assistant chat</b>Multi-turn conversation over any app, with the screen behind kept sharp.</figcaption></figure>
-  <figure class="shot"><img src="assets/quick-settings-tile.png" alt="Android Quick Settings panel with the Android Widget tile highlighted" loading="lazy" width="1080" height="1920"><figcaption><b>Quick Settings tile</b>One swipe and one tap to open the chat — no floating bubble needed.</figcaption></figure>
-  <figure class="shot"><img src="assets/setup-checklist.png" alt="Android Widget main screen with the six-step green checkmark setup checklist, plus Automations and Set Geo-fence locations" loading="lazy" width="1080" height="1920"><figcaption><b>Guided setup</b>Green ✓ checkmarks show each completed setup step.</figcaption></figure>
-  <figure class="shot"><img src="assets/automations-list.png" alt="Android Widget Automations list with triggers, actions, constraints, watchers and recorded tap macros" loading="lazy" width="1080" height="1920"><figcaption><b>Automations</b>Rules with Triggers, Actions and Constraints, plus watchers and recorded tap macros.</figcaption></figure>
-  <figure class="shot"><img src="assets/automation-editor.png" alt="Android Widget automation editor with Triggers, ordered Actions and Constraints" loading="lazy" width="1080" height="1920"><figcaption><b>Automation editor</b>Any trigger starts the rule, actions run in order, and constraints are optional.</figcaption></figure>
-  <figure class="shot"><img src="assets/geofence-locations.png" alt="Android Widget Set Geo-fence locations screen with saved places Home, Work and Gym" loading="lazy" width="1080" height="1920"><figcaption><b>Set Geo-fence locations</b>Save places such as Home or Work, then use enter or leave in Automations.</figcaption></figure>
  </div>
 </section>
 
