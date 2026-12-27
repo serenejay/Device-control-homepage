@@ -10,7 +10,7 @@ Requirements: Python 3.8+ and `pip install cryptography`.
 python3 server.py --self-test
 ```
 
-Expected: eight `self-test OK` lines and `self-test PASSED ... no live MQTT or network traffic sent`.
+Expected: ten `self-test OK` lines and `self-test PASSED ... no live MQTT or network traffic sent`.
 
 It checks:
 - the JSON-RPC `initialize`, `notifications/initialized`, `ping`, `tools/list` and `tools/call` flow over stdio;
@@ -28,8 +28,8 @@ Without a pairing code, calling a phone tool returns a helpful setup message and
 
 ## 2. End-to-end test with the Android app (optional)
 
-1. On an Android 11+ phone, install `android-widget-v1.4.5.apk` from https://github.com/serenejay/Device-control-homepage/releases/latest. If Android shows "Restricted settings" for the sideloaded app, open App info → ⋮ → Allow restricted settings.
-2. Complete the app's checklist: start the bridge, allow display over other apps, and enable the Android Widget Accessibility service.
+1. On an Android 11+ phone, install `android-widget-v1.5.1.apk` from https://github.com/serenejay/Device-control-homepage/releases/latest. If Android shows "Restricted settings" for the sideloaded app, open App info → ⋮ → Allow restricted settings.
+2. Complete the app's six-step checklist: Pairing Connected, Webhook URL, Silent Snap (Accessibility), Overlay Permission, Unrestricted battery and Bridge Listener Ready. On Android 13+, Allow Notifications is a separate button.
 3. Save the pairing code shown in the app as the secret `DEVICE_CONTROL_PAIRING`.
 4. Ask the bot to "set up Android Widget Snap & Ask". Following the bundled skill, it creates a muted webhook routine and gives you a Webhook URL. Paste that URL into the app's **Webhook URL** field.
 5. Ask the bot "What's my phone status?" → `device_status` returns the ringer and mode.

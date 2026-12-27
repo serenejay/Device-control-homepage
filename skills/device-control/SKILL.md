@@ -34,7 +34,7 @@ All tools read the pairing code from the `DEVICE_CONTROL_PAIRING` secret. Never 
 ## First-time setup (3 steps)
 
 **Step 1: Install the Android app.**
-Ask the user to download `android-widget-v1.4.5.apk` on their Android 11+ phone from
+Ask the user to download `android-widget-v1.5.1.apk` on their Android 11+ phone from
 https://github.com/serenejay/Device-control-homepage/releases/latest and install it.
 Because it is installed outside the Play Store, Android may show a "Restricted settings" notice when they turn on Accessibility. The app explains how to allow it (App info → ⋮ → Allow restricted settings).
 Then the user completes the app's setup checklist: start the bridge, allow the overlay, and turn on the Android Widget Accessibility service (used to take one screenshot when they tap Send, and for UI macros and smart watchers). After updating the app, toggle it off and on once so Android enables UI reading and taps.
@@ -70,30 +70,30 @@ If decryption fails, reply on the phone with device_send_reply saying the pairin
 - "Put my phone on silent" → `device_silent_mode` with `enabled: true`.
 - Questions from the phone arrive through the routine and are answered with `device_send_reply`.
 
-## Geofences (location macros, app v1.1.0+)
+## Set Geo-fence locations and Automations (app v1.5.1+)
 
-The user can say things like "Set up a trigger at Antrim Tesco: silent when I arrive, normal when I leave" or "When I get home, notify me to take the bins out".
+The user can say things like "Save a place called Home" or "When I get home, notify me to take the bins out". Places are saved in **Set Geo-fence locations**. What happens on enter or leave is an automation.
 
 1. Work out the place. If the user gives an address or place name, find its coordinates first (PlacesSearch, OpenStreetMap Nominatim, or web search). If it is ambiguous, ask which one. For "home" or another personal place, ask the user for the address or nearest landmark if you don't know it.
-2. Confirm the On Enter / On Leave actions if the user didn't say. Actions: `none`, `silent_on` (ringer silent, never Do Not Disturb), `silent_off` (ringer normal), `volume` (value = percent 0-100), `notify` (value = notification text; runs on the phone, no bot usage), `grok` (value = message/instruction; the phone sends a signed webhook with type "geofence", event "enter" or "leave", name and prompt to the user's routine, which uses Grok usage), `macro` (value = name of a saved UI macro; runs locally on the phone, app v1.2.0+).
+2. If the user wants something to happen on arrival or leaving, confirm that. `device_geofence_set` can still accept enter and leave actions; the phone stores those as automations. The place screen itself only saves the name, pin and radius. Actions: `none`, `silent_on` (ringer silent, never Do Not Disturb), `silent_off` (ringer normal), `volume` (value = percent 0-100), `notify` (value = notification text; runs on the phone, no bot usage), `grok` (value = message/instruction; the phone sends a signed webhook with type "geofence", event "enter" or "leave", name and prompt to the user's routine, which uses Grok usage), `macro` (value = name of a saved UI macro; runs locally on the phone, app v1.2.0+).
 3. Call `device_geofence_set` with `name`, `lat`, `lon`, and the actions. Default radius 150 m unless the user wants another (100-2000 m).
-4. Tell the user what was saved, and that they can adjust the pin, radius and actions on the map in **Android Widget > Geofences**, where **Test Enter / Test Leave** try the actions straight away.
-5. If the reply says locationPermissionOk is false, ask the user to open Android Widget > Geofences and allow Location, then "Allow all the time", so triggers work with the screen off.
+4. Tell the user what was saved, and that they can adjust the pin and radius in **Android Widget > Set Geo-fence locations**. Enter or leave actions appear in **Android Widget > Automations**, where they can edit triggers, ordered actions and constraints.
+5. If the reply says locationPermissionOk is false, ask the user to open Android Widget > Set Geo-fence locations and allow Location, then "Allow all the time", so triggers work with the screen off.
 
 Use `device_geofence_list`, `device_geofence_toggle` and `device_geofence_delete` to review, pause or remove geofences. Only change geofences the user asked about.
 
 ## UI Clicking Macros and Smart Watchers (app v1.2.0+)
 
-- **Record:** the user opens **Android Widget > Macros**, taps **+ Record Macro**, taps the recording notification to start, opens apps and clicks buttons, then taps **Stop & Save**. The notification panel, Quick Settings, keyboards and system screens are not recorded. Macros are recorded only on the phone; there is no chat tool to record them.
-- **Replay:** from the Macros list, a pinned **home-screen shortcut**, a Geofence with the **Run Macro** action, or from chat with `device_macro_run`. Replays run entirely on the phone with no Grok usage.
+- **Record:** the user opens **Android Widget > Automations**, taps **+ Record** under **Recorded tap macros**, or adds a **UI Click** action and chooses **Record new UI clicks**, taps the recording notification to start, opens apps and clicks buttons, then taps **Stop & Save**. The notification panel, Quick Settings, keyboards and system screens are not recorded. Macros are recorded only on the phone; there is no chat tool to record them.
+- **Replay:** from **Play** under Recorded tap macros in Automations, a pinned **home-screen shortcut**, a **UI Click** action in an automation, or from chat with `device_macro_run`. Replays run entirely on the phone with no Grok usage.
 - **List / remove:** `device_macro_list` shows saved macros and watchers; `device_macro_delete` removes a macro the user asked to delete.
 - **Smart Watchers:** optional on-device watchers that react when chosen text or buttons appear in an app the user picks. Turn them on or off with `device_watcher_toggle`.
 - If a reply says Accessibility is not running, ask the user to turn on the Android Widget Accessibility service (toggle off and on once after an update).
 
-## Clipboard and Device Triggers (app v1.3.0+)
+## Clipboard and Automations (app v1.5.1+)
 
 - **Copy to phone:** when the user wants a draft, link or note on their phone to paste elsewhere, use `device_clipboard_set` with `text`. The phone shows "Copied to clipboard".
-- **Device Triggers:** free on-device rules for Wi-Fi connected/disconnected, charger plugged in/unplugged and battery low, with optional time windows. The user adds them in **Android Widget > Device Triggers**. Use `device_trigger_list` to show them, `device_trigger_toggle` to enable/disable one, and `device_trigger_delete` only when the user asks.
+- **Automations:** Wi-Fi, charger and battery rules now live in **Android Widget > Automations**, together with clock, timer, place, watcher and UI Click rules. The user sets them up there with Triggers, ordered Actions and Constraints. `device_trigger_list`, `device_trigger_toggle` and `device_trigger_delete` still review, enable or disable, and delete the migrated Wi-Fi, charger and battery rules. Only delete one when the user asks.
 
 ## Privacy and safety
 

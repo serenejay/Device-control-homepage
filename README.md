@@ -5,23 +5,21 @@
 **Use your Grok Bot anywhere on Android — What's on your screen over any app / game, check phone status, toggle silent mode, (WIP device control)...**
 
 🌐 **Live showcase:** https://serenejay.github.io/Device-control-homepage/
-📦 **APK (v1.4.5, universal release):** [android-widget-v1.4.5.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.4.5/android-widget-v1.4.5.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.4.5)
+📦 **APK (v1.5.1, universal release):** [android-widget-v1.5.1.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.5.1/android-widget-v1.5.1.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.5.1)
 🔒 **Privacy Policy:** [privacy.html](https://serenejay.github.io/Device-control-homepage/privacy.html) · [PRIVACY.md](PRIVACY.md)
 
-Android Widget is a tiny native Android app (~234 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Android Widget** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
+Android Widget is a tiny native Android app (~281 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Android Widget** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
 
 <p align="center">
   <img src="assets/hero-overlay.png" alt="Translucent multi-turn assistant chat overlay over an app" width="210">
   <img src="assets/quick-settings-tile.png" alt="Android Quick Settings panel with the Android Widget tile" width="210">
   <img src="assets/setup-checklist.png" alt="Android Widget setup checklist with green checkmarks" width="210">
-  <img src="assets/geofences-editor.png" alt="Android Widget Geofences map editor with circular radius and enter/leave actions" width="210">
+  <img src="assets/automations-list.png" alt="Android Widget Automations list with triggers, actions and constraints" width="210">
+  <img src="assets/automation-editor.png" alt="Android Widget automation editor with Triggers, ordered Actions and Constraints" width="210">
+  <img src="assets/geofence-locations.png" alt="Android Widget Set Geo-fence locations screen with saved places" width="210">
 </p>
 
 *Illustrative mockups of the app experience.*
-
-## Demo video
-
-🎬 **[Watch the Android Widget v1.1.0 feature walkthrough (MP4)](https://raw.githubusercontent.com/serenejay/Device-control-homepage/main/assets/demo.mp4)** — Quick Settings launch, translucent glass chat with clickable links & corner resize, Highlight & Ask crop, and visual Geofences.
 
 ## How it works
 
@@ -32,33 +30,44 @@ Android Widget is a tiny native Android app (~234 KB) that puts a translucent as
 ## Features
 
 - 🎨 **Instant Light & Dark themes (v1.4.5)** — independent **App Theme** and **Widget UI Theme** settings (**Auto**, **Light** or **Dark**, both saved in backups) switch instantly across every app screen and the floating overlay and bubble. A 1-tap **☀ / ☾** button on the floating chat card's top bar flips the widget between frosted Light glass and Dark glass anytime, without leaving what you're doing. Auto follows your phone's light/dark setting.
-- 🪶 **~234 KB native Android app** — zero bloat, no heavy frameworks, installs in seconds.
+- 🪶 **~281 KB native Android app** — zero bloat, no heavy frameworks, installs in seconds.
 - ⬇️ **Zero-clutter Quick Settings tile** — launch the chat from the swipe-down panel; closing the card leaves nothing on screen. An optional floating bot bubble is available as a switch.
 - 🤫 **Silent on-demand screen awareness** — screen context is captured only when you ask, never in the background.
 - 🔐 **End-to-end encrypted bridge** — screen context and questions travel over an end-to-end encrypted bridge secured by your device's private pairing; replies return straight to the overlay.
 - 💬 **Multi-turn conversational overlay** — translucent, scrollable chat that keeps recent context, with proactive visual understanding and live web research when needed.
-- ✅ **Guided setup with green checkmarks** — the app guides you through setup step by step, lighting up a live green ✓ as each stage is completed, so nothing gets missed: notifications, pairing, your own Webhook URL, Silent Snap (Accessibility), overlay permission, **Unrestricted battery** (so Android won't pause the background listener — one tap opens the standard battery settings, handy on Samsung, Oppo and Xiaomi phones) and bridge readiness. Remote device controls such as silent mode are built in.
+- ✅ **Guided setup with green checkmarks** — the app guides you through setup step by step, lighting up a live green ✓ as each stage is completed, so nothing gets missed. The six checklist steps are **Pairing Connected**, **Webhook URL**, **Silent Snap (Accessibility)**, **Overlay Permission**, **Unrestricted battery** (so Android won't pause the background listener — one tap opens the standard battery settings, handy on Samsung, Oppo and Xiaomi phones) and **Bridge Listener Ready**. Notifications are separate: on Android 13+, **Allow Notifications** is its own button on the Bridge & Activity card. Remote device controls such as silent mode are built in.
+- ⚙️ **Automations** — one screen with **Triggers**, ordered **Actions** and optional **Constraints**. Triggers include time of day, a repeating interval, a named countdown finishing, Wi-Fi, charger, battery, and entering or leaving a saved place. Actions can include **Set Clock Alarm**, **Start Clock Timer**, **Wait**, starting or cancelling a named countdown, silent mode, volume, a notification, Send to Grok, Open App and UI Click. Constraints can require a time window, certain days, charging state, battery level or screen state. Watchers and recorded tap macros are listed here too.
 - 🎯 **Highlight & Ask (Lens-style crop)** — tap the crop icon and drag a box over any part of your screen (no blur or dimming) so your assistant focuses on just that area.
-- 📍 **Geofences (Location Macros)** — drop a pin on an interactive OpenStreetMap map, adjust the circular radius (100–2000 m), and run On Enter / On Leave actions (Silent, Volume, Notification, Send to Grok, or Run Macro) — set up visually in the app or from Grok Bot chat.
-- 🖱️ **UI Clicking Macros** — record a series of app opens and UI clicks by demonstration, then replay them with one tap from a home-screen shortcut, a Geofence (*Run Macro*), or Grok Bot chat. Replays run 100% locally on your phone, with zero AI usage.
+- 📍 **Set Geo-fence locations** — save named places such as Home or Work. Drop a pin on an interactive OpenStreetMap map and adjust the circular radius (100–2000 m). Entering or leaving a place is chosen later as a trigger in **Automations**.
+- 🖱️ **UI Click** — recorded tap macros are listed in **Automations**. Add a **UI Click** action and choose **Record new UI clicks**, or reuse a saved recording. Leave the app, tap the notification to start, then tap **Stop & Save**. The app returns to that automation with the recording added; if it does not reopen, tap **Back to your automation**. Replays run locally on your phone, with zero AI usage.
 - 👀 **Smart Watchers (optional)** — on-device watchers that react when chosen text or buttons appear in an app you pick, and run a local action for you.
 - 🔗 **Resizable overlay, clickable links & long-press copy** — drag the bottom-right grip to resize the chat card live, tap links straight into your browser, and long-press any reply to copy.
 
-## Download v1.4.5 (universal release)
+## Download v1.5.1 (universal release)
 
 | | |
 |---|---|
-| **File** | [android-widget-v1.4.5.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.4.5/android-widget-v1.4.5.apk) |
-| **Version** | v1.4.5 (universal release) |
-| **Size** | 238,500 bytes (~233 KB) |
-| **SHA-256** | `b95b7df3dd1ef1905decf5ab57ebc2c804150c16bc79ad8c1f56e03f68a4c81f` |
+| **File** | [android-widget-v1.5.1.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.5.1/android-widget-v1.5.1.apk) |
+| **Version** | v1.5.1 (universal release) |
+| **Size** | 287,649 bytes (~281 KB) |
+| **SHA-256** | `bb4696b3c91fe7d5bb9636944481c0407984e9acf1da18dc5c1933d08458c4db` |
 | **Requires** | Android 8.0+ · Android 11+ recommended for silent on-demand screen context |
 
-v1.4.5 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
+v1.5.1 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
+
+## What's new in v1.5.1: Automations
+
+- The main screen keeps **Automations** and **Set Geo-fence locations**. Watchers and recorded tap macros are listed inside Automations.
+- **Automations** uses **Triggers** (any one starts the rule), ordered **Actions**, and optional **Constraints** (all must be true).
+- Clock and timer actions: **Set Clock Alarm**, **Start Clock Timer**, **Wait**, and named countdowns that can chain one automation to another. Schedules include **Time of Day** and a **Repeating Interval**.
+- **Set Geo-fence locations** saves a place name, pin and radius. Enter or leave is chosen as a trigger in Automations.
+- **UI Click** can record new taps from a notification and return to the same automation when recording stops.
+- Saved Wi-Fi, charger, battery and old geofence actions move into Automations once.
+- Adds clock-alarm and exact-alarm permissions for clock alarms, timers and schedules.
 
 ## What's new in v1.1.0: Geofences (Location Macros)
 
-- A **Geofences** screen in the app: drop a pin on an OpenStreetMap map, set the radius (100-2000 m) with a slider, and choose **On Enter** / **On Leave** actions: Silent On, Silent Off (ringer only, never Do Not Disturb), Set Volume, Show Notification, or Send to Grok.
+- A places screen, now called **Set Geo-fence locations**: drop a pin on an OpenStreetMap map and set the radius (100-2000 m) with a slider. From v1.5.1, arriving or leaving actions are set in **Automations**, not on this screen.
 - **Test Enter / Test Leave** buttons try the actions straight away.
 - Set up from chat too: ask your Grok Bot "set up a trigger at Antrim Tesco..." and it creates the geofence on your phone; adjust it on the map in the app.
 - Location permission is optional and only requested when you use Geofences. Saved places stay on your phone.
@@ -80,7 +89,7 @@ v1.4.5 is the universal release: it contains no built-in endpoint. Each user pas
 
 ## What's new in v1.4.3: Light & Dark theme for the whole app
 
-- **Theme now switches the whole app, not just the floating overlay.** Choosing **Auto**, **Light** or **Dark** under **Theme** in the main screen instantly recolours every app screen (main screen, Geofences, Macros & Watchers, Device Triggers) including the status and navigation bars, plus the floating overlay and bubble.
+- **Theme now switches the whole app, not just the floating overlay.** Choosing **Auto**, **Light** or **Dark** under **Theme** in the main screen instantly recolours every app screen (main screen and the other app screens of that release) including the status and navigation bars, plus the floating overlay and bubble.
 - Switching is instant: no restart, force-close or cache clear needed, and the main screen keeps its scroll position.
 - In **Auto**, the app and overlay follow your phone's light/dark setting, including when it changes while the app is open.
 - Light mode uses a clean light background with white cards and dark text; Dark keeps the existing dark look.
@@ -114,13 +123,13 @@ v1.4.5 is the universal release: it contains no built-in endpoint. Each user pas
 - **Clipboard bridge:** every assistant reply in the chat card has a **Copy** button, and your Grok Bot can copy a draft to your phone's clipboard (`device_clipboard_set`) for quick pasting into messages or posts.
 - **Quick prompt chips:** **Explain**, **Summarize** and **Run Macro** (lists your saved macros to run one with a tap).
 - **Backup & Restore:** **Export Backup** / **Import Backup** on the main screen save and restore geofences, UI macros, watchers, device triggers, Webhook URL and pairing in one JSON file using Android's file picker (no storage permission). The backup contains your pairing secret, so keep it private.
-- **Device Triggers:** free on-device rules for **Wi-Fi connected/disconnected** (optional network name), **charger plugged in/unplugged** and **battery low** (choose the %), with an optional time window including overnight ranges such as 22:00–07:00. Actions: Silent On, Silent Off, Run Macro, Show Notification, or Ping Grok. Manage them in **Android Widget > Device Triggers** or from chat (`device_trigger_list`, `device_trigger_toggle`, `device_trigger_delete`). Triggers run while the Bridge Listener is active.
+- **Device Triggers:** free on-device rules for **Wi-Fi connected/disconnected** (optional network name), **charger plugged in/unplugged** and **battery low** (choose the %), with an optional time window including overnight ranges such as 22:00–07:00. Actions: Silent On, Silent Off, Run Macro, Show Notification, or Ping Grok. They are now managed in **Automations** (chat can still list, turn on or off, and delete the migrated rules) (`device_trigger_list`, `device_trigger_toggle`, `device_trigger_delete`). Triggers run while the Bridge Listener is active.
 - The main screen now shows the real app version.
 
 ## What's new in v1.2.2: UI Clicking Macros
 
-- **Record by demonstration:** in **Android Widget > Macros**, tap **+ Record Macro**, tap the recording notification to start, then open apps and click buttons as usual. The live step count shows in the notification; tap **Stop & Save** and give it a name. The notification panel, Quick Settings, keyboards and system screens are left out of recordings.
-- **Replay anytime:** press **Run** in the Macros list, pin the macro to your **home screen** as a one-tap icon, choose **Run Macro** as a Geofence On Enter / On Leave action, or ask your Grok Bot ("run my morning macro").
+- **Record by demonstration:** in **Android Widget > Automations**, under **Recorded tap macros**, tap **+ Record**, tap the recording notification to start, then open apps and click buttons as usual. The live step count shows in the notification; tap **Stop & Save** and give it a name. The notification panel, Quick Settings, keyboards and system screens are left out of recordings.
+- **Replay anytime:** press **Play** under Recorded tap macros in Automations, pin the macro to your **home screen** as a one-tap icon, choose **UI Click** as an automation action, or ask your Grok Bot ("run my morning macro").
 - **Reliable playback:** on replay, the macro waits for each app to open and for each button to appear before clicking it.
 - **Smart Watchers:** optional on-device watchers listed alongside your macros, which you can switch on or off in the app or from chat.
 - **Private and free to run:** recordings, macros and watchers are stored and run only on your phone. Replaying a macro uses no AI.
