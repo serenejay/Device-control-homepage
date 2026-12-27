@@ -99,7 +99,7 @@ Use `device_geofence_list`, `device_geofence_toggle` and `device_geofence_delete
 
 - Recorded UI macros and smart watchers are stored and run only on the phone; UI reading for them stays on the device.
 - Geofence locations are stored only on the phone; nothing from geofences is uploaded unless the user configures a Send to Grok action.
-- Screenshots are taken only when the user taps **Send** on the phone. There is no background capture or monitoring.
+- Screenshots are taken only when the user taps **Send** on the phone. There is no background screen recording. Optional watchers read on-screen text only on the phone.
 - Screenshots, questions and replies are encrypted with AES-256-GCM using the user's own pairing secret.
 - Only control the user's own paired phone, and only do what the user asked.
 - Privacy Policy: https://github.com/serenejay/Device-control-homepage/blob/main/PRIVACY.md

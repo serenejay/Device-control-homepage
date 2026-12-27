@@ -38,7 +38,7 @@ Without a pairing code, calling a phone tool returns a helpful setup message and
 
 ## 3. Privacy and Accessibility
 
-- The Accessibility service is used **only** to take a single screenshot when the user taps **Send** in the chat card. It is strictly user-initiated and on demand. There is no background capture, screen recording, monitoring or keystroke reading.
+- The Accessibility service takes a single screenshot of the current screen when the user taps **Send** in the chat card. It also records taps while the user records a UI macro, clicks buttons when a macro is replayed, and lets optional smart watchers notice chosen on-screen text in the app the user picked. This UI reading happens only on the phone. There is no background screen recording or keystroke reading.
 - Screenshots, questions and replies are encrypted with AES-256-GCM using the user's own pairing secret. Commands and acknowledgements are signed with HMAC-SHA256.
 - The plugin controls only the phone paired with the user's own pairing code, and only when the user (or their routine, acting on the user's request) calls a tool.
 - The plugin contains no secrets. Each user supplies their own pairing code through their vault.

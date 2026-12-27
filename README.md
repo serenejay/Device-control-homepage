@@ -68,8 +68,8 @@ v1.5.1 is the universal release: it contains no built-in endpoint. Each user pas
 ## What's new in v1.1.0: Geofences (Location Macros)
 
 - A places screen, now called **Set Geo-fence locations**: drop a pin on an OpenStreetMap map and set the radius (100-2000 m) with a slider. From v1.5.1, arriving or leaving actions are set in **Automations**, not on this screen.
-- **Test Enter / Test Leave** buttons try the actions straight away.
-- Set up from chat too: ask your Grok Bot "set up a trigger at Antrim Tesco..." and it creates the geofence on your phone; adjust it on the map in the app.
+- Use **Test Run** in Automations to try a rule straight away.
+- Set up from chat too: ask your Grok Bot "save Hyde Park as a place..." and it creates the geofence on your phone; adjust it on the map in the app.
 - Location permission is optional and only requested when you use Geofences. Saved places stay on your phone.
 
 ## What's new in v1.4.5: Widget Light mode fix

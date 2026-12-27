@@ -26,14 +26,14 @@ Form: https://x.ai/bot/marketplace/submit-a-plugin
 |---|---|
 | MCP server URL or public GitHub repository | `https://github.com/serenejay/Device-control-homepage` |
 | Logo URL | `https://raw.githubusercontent.com/serenejay/Device-control-homepage/main/assets/logo-512.png` |
-| Website (optional) | `https://github.com/serenejay/Device-control-homepage` |
+| Website (optional) | `https://serenejay.github.io/Device-control-homepage/` |
 | Privacy Policy (if asked) | `https://github.com/serenejay/Device-control-homepage/blob/main/PRIVACY.md` |
 | Where should it be listed? | **Grok Bot** (Cursor optional) |
 
 **What it does:**
 
 ```
-Android Widget connects your Android phone to your Grok Bot. Check your phone's status, switch the ringer to silent or back to normal, and use Snap & Ask: open the chat card over any app, ask about what is on your screen, and read the answer right there. Screenshots are taken only when you tap Send and are encrypted with your own pairing secret. Setup takes three steps and needs no separate bot template.
+Android Widget connects your Android phone to your Grok Bot. Check your phone's status, switch the ringer to silent or back to normal, and use Snap & Ask: open the chat card over any app, ask about what is on your screen, and read the answer right there. Screenshots are taken only when you tap Send and are encrypted with your own pairing secret. On-device Automations combine triggers, actions and constraints, including clock alarms, timers, saved places and recorded UI clicks. Setup is a guided checklist and needs no separate bot template.
 ```
 
 ## 03 Review
@@ -45,7 +45,7 @@ Offline (no phone needed): clone https://github.com/serenejay/Device-control-hom
 
 End-to-end: install android-widget-v1.5.1.apk from https://github.com/serenejay/Device-control-homepage/releases/latest on an Android 11+ phone and complete the app's checklist. Save the pairing code shown in the app as the secret DEVICE_CONTROL_PAIRING. Ask the bot to set up Android Widget Snap & Ask; it creates a muted webhook routine and gives you its Webhook URL, which you paste into the app. Then ask the bot for the phone status or to turn silent mode on, and on the phone open the Android Widget chat card, ask a question and tap Send to see the answer in the card.
 
-Accessibility is used only to take one screenshot when the user taps Send. There is no background capture or monitoring. Full steps: REVIEWER_GUIDE.md in the repository.
+Accessibility takes one screenshot when the user taps Send, and also supports on-device UI macro recording, replay and optional watchers. There is no background screen recording. Full steps: REVIEWER_GUIDE.md in the repository.
 ```
 
-Tick **"I've tested it locally and in the app, and it works as expected"** only after you have tried the v1.2.2 app with the plugin yourself, then submit. Every submission is reviewed before it is listed.
+Tick **"I've tested it locally and in the app, and it works as expected"** only after you have tried the v1.5.1 app with the plugin yourself, then submit. Every submission is reviewed before it is listed.
