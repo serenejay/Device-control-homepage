@@ -5,10 +5,10 @@
 **Use your Grok Bot anywhere on Android — What's on your screen over any app / game, check phone status, toggle silent mode, (WIP device control)...**
 
 🌐 **Live showcase:** https://serenejay.github.io/Device-control-homepage/
-📦 **APK (v1.5.1, universal release):** [android-widget-v1.5.1.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.5.1/android-widget-v1.5.1.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.5.1)
+📦 **APK (v1.5.3, universal release):** [android-widget-v1.5.3.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.5.3/android-widget-v1.5.3.apk) · [Release page](https://github.com/serenejay/Device-control-homepage/releases/tag/v1.5.3)
 🔒 **Privacy Policy:** [privacy.html](https://serenejay.github.io/Device-control-homepage/privacy.html) · [PRIVACY.md](PRIVACY.md)
 
-Android Widget is a tiny native Android app (~281 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Android Widget** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
+Android Widget is a tiny native Android app (~269 KB) that puts a translucent assistant chat right on top of whatever you're doing. Swipe down, tap the **Android Widget** Quick Settings tile, ask a question about what's on your screen, and read the answer without switching apps.
 
 <p align="center">
   <img src="assets/hero-overlay.png" alt="Translucent multi-turn assistant chat overlay over an app" width="210">
@@ -30,7 +30,7 @@ Android Widget is a tiny native Android app (~281 KB) that puts a translucent as
 ## Features
 
 - 🎨 **Instant Light & Dark themes (v1.4.5)** — independent **App Theme** and **Widget UI Theme** settings (**Auto**, **Light** or **Dark**, both saved in backups) switch instantly across every app screen and the floating overlay and bubble. A 1-tap **☀ / ☾** button on the floating chat card's top bar flips the widget between frosted Light glass and Dark glass anytime, without leaving what you're doing. Auto follows your phone's light/dark setting.
-- 🪶 **~281 KB native Android app** — zero bloat, no heavy frameworks, installs in seconds.
+- 🪶 **~269 KB native Android app** — zero bloat, no heavy frameworks, installs in seconds.
 - ⬇️ **Zero-clutter Quick Settings tile** — launch the chat from the swipe-down panel; closing the card leaves nothing on screen. An optional floating bot bubble is available as a switch.
 - 🤫 **Silent on-demand screen awareness** — screen context is captured only when you ask, never in the background.
 - 🔐 **End-to-end encrypted bridge** — screen context and questions travel over an end-to-end encrypted bridge secured by your device's private pairing; replies return straight to the overlay.
@@ -43,17 +43,17 @@ Android Widget is a tiny native Android app (~281 KB) that puts a translucent as
 - 👀 **Smart Watchers (optional)** — on-device watchers that react when chosen text or buttons appear in an app you pick, and run a local action for you.
 - 🔗 **Resizable overlay, clickable links & long-press copy** — drag the bottom-right grip to resize the chat card live, tap links straight into your browser, and long-press any reply to copy.
 
-## Download v1.5.1 (universal release)
+## Download v1.5.3 (universal release)
 
 | | |
 |---|---|
-| **File** | [android-widget-v1.5.1.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.5.1/android-widget-v1.5.1.apk) |
-| **Version** | v1.5.1 (universal release) |
-| **Size** | 287,649 bytes (~281 KB) |
-| **SHA-256** | `bb4696b3c91fe7d5bb9636944481c0407984e9acf1da18dc5c1933d08458c4db` |
+| **File** | [android-widget-v1.5.3.apk](https://github.com/serenejay/Device-control-homepage/releases/download/v1.5.3/android-widget-v1.5.3.apk) |
+| **Version** | v1.5.3 (universal release) |
+| **Size** | 275,364 bytes (~269 KB) |
+| **SHA-256** | `689ae29032fb09d4358c4ba2e81a81bf3534e3de966afe35367af5e0c7ad01fe` |
 | **Requires** | Android 8.0+ · Android 11+ recommended for silent on-demand screen context |
 
-v1.5.1 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
+v1.5.3 is the universal release: it contains no built-in endpoint. Each user pastes their own assistant's **Webhook URL** (https://) in the app, taps Save, and shares their pairing code with their assistant. If Android 13+ blocks Accessibility after sideloading, the in-app **Restricted Settings?** button explains how to allow it.
 
 ## What's new in v1.5.1: Automations
 

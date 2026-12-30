@@ -2,8 +2,8 @@
   "name": "device-control",
   "displayName": "Android Widget",
   "title": "Android Widget",
-  "version": "1.5.1",
-  "description": "Use your Grok Bot over any Android app — Snap & Highlight screen, built-in voice mic, Automations with triggers, actions and constraints, clock alarms and timers, recorded UI clicks, saved geo-fence places, share-sheet & clipboard bridge, light/dark overlay themes, and silent mode control.",
+  "version": "1.5.3",
+  "description": "Ask Grok about anything on your screen from any Android app, in a floating glass chat overlay with silent screenshots — no screen-share popup or recording icon. Speak with the built-in mic or use Highlight & Ask. Create automations with triggers, multiple actions and conditions using clock alarms, timers, chained countdowns, saved geofence places, Wi-Fi, charger and battery, and record UI clicks to replay. Open from Quick Settings, switch between Light and Dark themes, and control your phone from Grok Bot chat through an encrypted bridge.",
   "author": {
     "name": "Serenejay",
     "url": "https://github.com/serenejay"

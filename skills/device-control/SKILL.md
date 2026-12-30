@@ -1,14 +1,15 @@
 ---
 name: device-control
-description: Set up and use Android Widget, which links the user's Android phone to their Grok Bot. Use when the user installs the Android Widget plugin, asks to pair or connect their Android phone, asks about silent mode, phone status, geofences (location triggers) or UI macros and smart watchers, or when an "Android Widget Snap & Ask" webhook routine needs to decrypt a screenshot and reply to the phone overlay.
+description: "Ask Grok about anything on your screen from any Android app, in a floating glass chat overlay with silent screenshots — no screen-share popup or recording icon. Speak with the built-in mic or use Highlight & Ask. Create automations with triggers, multiple actions and conditions using clock alarms, timers, chained countdowns, saved geofence places, Wi-Fi, charger and battery, and record UI clicks to replay. Open from Quick Settings, switch between Light and Dark themes, and control your phone from Grok Bot chat through an encrypted bridge. Use when setting up or pairing Android Widget, asking about the screen, phone status, silent mode, geofences, automations, UI macros or smart watchers, or answering an \"Android Widget Snap & Ask\" webhook request."
 ---
 
 # Android Widget
 
-Android Widget is an Android app plus this plugin. Once paired, the user can:
+Android Widget is an Android app plus this plugin. **Ask Grok about anything on your screen, from any app**, in a floating glass chat overlay. Snap & Ask takes silent screenshots on request, with no screen-share popup or recording icon; use the voice mic or **Highlight & Ask** to ask about a specific part of the screen.
 
-- ask their bot to check the phone (**device_status**) or switch the ringer to silent / normal (**device_silent_mode**; Do Not Disturb is never changed);
-- open the Android Widget chat card on the phone, ask a question about what is on screen (**Snap & Ask**), and get the answer back in that card.
+**Automations** combine triggers, multiple actions and conditions: clock alarms, timers, chained countdowns, saved geofence places, Wi-Fi, charger and battery. Record UI clicks and replay them anytime.
+
+Open the overlay from the **Quick Settings** tile and choose **Light or Dark** themes. Once paired, an encrypted bridge lets Grok Bot chat control the phone.
 
 No separate bot template is needed. This plugin includes both the connector tools and this setup guide.
 
@@ -34,7 +35,7 @@ All tools read the pairing code from the `DEVICE_CONTROL_PAIRING` secret. Never 
 ## First-time setup (3 steps)
 
 **Step 1: Install the Android app.**
-Ask the user to download `android-widget-v1.5.1.apk` on their Android 11+ phone from
+Ask the user to download `android-widget-v1.5.3.apk` on their Android 11+ phone from
 https://github.com/serenejay/Device-control-homepage/releases/latest and install it.
 Because it is installed outside the Play Store, Android may show a "Restricted settings" notice when they turn on Accessibility. The app explains how to allow it (App info → ⋮ → Allow restricted settings).
 Then the user completes the app's setup checklist: start the bridge, allow the overlay, and turn on the Android Widget Accessibility service (used to take one screenshot when they tap Send, and for UI macros and smart watchers). After updating the app, toggle it off and on once so Android enables UI reading and taps.
